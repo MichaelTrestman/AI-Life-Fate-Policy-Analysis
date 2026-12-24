@@ -581,7 +581,7 @@ const refresh=()=>{info();lists();status()};
 document.addEventListener('input',e=>{const f=e.target.closest?.('[data-p]');if(!f)return;
  put(TX,JSON.parse(f.dataset.p),f.textContent.replace(/\s+/g,' ').trim());if(!f.textContent.trim())f.textContent='';draft();status()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest?.('[data-p]'))e.preventDefault()});
-const REPO=''; // GitHub address of the repo; the link in the pop-up stays hidden while this is empty
+const REPO='https://github.com/MichaelTrestman/AI-Life-Fate-Policy-Analysis'; // GitHub address of the repo, linked from the pop-up
 if(REPO)$('gh').href=REPO;
 const edit=on=>{editing=on;$('edit').textContent=on?'Done editing':'Contribute/Edit';$('edit').setAttribute('aria-pressed',on);refresh()};
 $('edit').onclick=()=>editing?edit(false):$('how').showModal();
