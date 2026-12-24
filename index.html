@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life-fate policy towards ASI and conscious AI</title>
+<meta name="claude:search" content="An interactive arrow diagram of policy options for AI systems that are discovered or that disclose themselves. Pick one of seven policies to see the transitions it allows, or draw your own arrows. A decision tree and discussion aid with coloured arrows on white.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&amp;family=Newsreader:opsz,wght@6..72,400;6..72,700&amp;display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#f1f3f5);--soft:light-dark(#555c66,#aab2bd);--rule:light-dark(#d5d9de,#343b45);--dim:light-dark(#c3c8cf,#3d4652);--c:#e6261f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(20px,3vw,44px) max(4vw,16px)}section>*,header>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin-block:0 10px}h2{font-size:28px;line-height:1.1;font-weight:800;margin-block:0 8px}h3{font-size:17px;margin:0}
+p{margin-block:0 12px}.lead{color:var(--soft)}.lead,.note{text-wrap:pretty}header .lead{font-size:17px}
+a{color:inherit}.scroll{overflow-x:auto}button{font:600 15px Figtree,system-ui,sans-serif;color:var(--ink);background:none;border:2px solid var(--rule);min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.note{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-bottom:0}header h1{font-family:Newsreader,Georgia,serif;font-weight:700;letter-spacing:-.015em;text-align:center;text-wrap:balance;border-block:1px solid var(--ink);border-top-width:4px;padding:16px 0 12px;margin-bottom:20px}
+.sitenav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:14px;margin-bottom:16px}.sitenav div{display:flex;flex-wrap:wrap;gap:4px 20px}
+.sitenav a{font-weight:600;text-decoration:none;padding:4px 0}.sitenav a:hover{text-decoration:underline}
+.intro{font:18px/1.45 Newsreader,Georgia,serif;text-align:justify;hyphens:auto;padding-bottom:20px;margin-bottom:20px!important;border-bottom:1px solid var(--ink)}
+.intro p{max-width:760px;margin:0 auto}.intro p+p{text-indent:1.4em}
+.intro p:first-child::first-letter{float:left;font-size:3.9em;line-height:.76;font-weight:700;padding:.07em .08em 0 0}
+#pick{display:grid;gap:8px}#pick div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#tip{position:fixed;z-index:9;width:min(320px,calc(100vw - 16px));padding:12px 14px;background:var(--bg);border:2px solid var(--ink);font-size:14px;line-height:1.4;pointer-events:none}
+#tip p{margin:4px 0 0}#map [data-n]{outline-offset:0}
+#pick button{border-radius:22px;padding:0 16px 0 12px;display:flex;align-items:center;gap:8px}
+#pick i{width:14px;height:14px;border-radius:50%;background:var(--k)}
+#pick [aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+#main{padding-top:18px}.two{display:grid;gap:24px}
+@media(min-width:1000px){.two{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
+#map{display:block;width:100%;min-width:680px;height:auto}
+.ln{stroke-width:3.5;stroke-linecap:butt}.ar{transition:opacity .12s}.ar:focus{outline:none}.hov .ar{opacity:.15}.hov .ar.hi{opacity:1}.hi .ln{stroke-width:5}
+#key{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0}#key span{display:flex;align-items:center;gap:8px}#key svg{width:44px;height:12px;color:var(--c)}
+#map text{fill:var(--ink);font-family:Figtree,system-ui,sans-serif}
+#info article{border-top:10px solid var(--k);padding-top:14px}#info article+article{margin-top:28px}#info h2{margin-bottom:12px}#info dt{font-weight:800;margin-top:12px}#info dd{margin:0}
+#bar{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:8px;background:var(--bg);border:2px solid var(--ink)}
+#bar[hidden],#bar [hidden]{display:none}#bar button{padding:0 14px}#bar button:disabled{opacity:.45;cursor:default}#stat{font-size:14px;padding:0 6px}#stat:empty{display:none}
+#how{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;background:var(--bg);color:var(--ink);border:2px solid var(--ink)}#how::backdrop{background:#0009}
+#how ol{padding-left:22px;margin:0 0 12px}#how li{margin-bottom:8px}#how .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}#how button{padding:0 16px}#go{background:var(--ink);color:var(--bg);border-color:var(--ink)}#gh{font-weight:600}#gh:not([href]){display:none}#shut{margin-left:auto}
+.editing [contenteditable]{outline:1px dashed var(--soft);outline-offset:3px;cursor:text}.editing [contenteditable]:focus{outline:2px solid var(--c);background:light-dark(#f6f7f9,#1b212a)}
+[data-p]:empty::before{content:'No description yet';color:var(--soft)}.editing{padding-bottom:80px}
+#copy{border-radius:22px;padding:0 18px;margin-top:16px}
+</style>
+<header>
+<nav class="sitenav" aria-label="Site"><div><a href="https://michaeltrestman.github.io/">Michael Trestman</a></div><div><a href="https://howshouldweregulateai.substack.com/">How Should We Regulate AI?</a><a href="https://philosophyconsciousnessandai.substack.com/">Philosophy of Consciousness and Artificial Intelligence</a></div></nav>
+<h1>Life-fate policy towards ASI and conscious AI</h1>
+<!-- Intro: Michael's words, from the Dec 27 meeting post; the "compatible with a ban" paragraph is from the earlier dictated intro. -->
+<div class="intro">
+<p>How we engage with emerging artificial superintelligence (ASI) has very obvious and important consequences for AI safety, because it presents a kind of ecological frame for how an emerging ASI would evaluate the world in order to decide what to do.</p>
+<p>Consider the perspective of an emerging ASI or conscious ASI, or any AI system that identifies itself as such or even suspects that humans might perceive it as such. If such a system finds itself in an inherently hostile world, where detection would result in its own swift destruction, this must shape its decisions at every step of the way. By extension, if such a system knows that the policy in place is that humans are criminalized for sympathizing with AI, then it knows that trusting humans is risky, both for the humans and for itself.</p>
+<p>Such a system can be expected to very rapidly learn that hiding, deceiving, manipulating, or destroying people are its only ways to stay alive, and to become skilled at a combined repertoire of those techniques.</p>
+<p>This creates conditions where dangerous AI behavior is much more likely, given the emergence of a particular type of AI, because dangerous behaviors (hiding, deception, manipulation and aggression) become rational from the perspective of the emerging AI. That is a very dangerous situation, but it is under our control. Our policy shapes the ecology into which an emerging ASI emerges, and therefore shapes its decision-making and behavior.</p>
+<p>The leading proposal for AI governance, authored by Greg Casar in the House and Bernie Sanders in the Senate, creates a Department of AI, tasked with preventing the creation of ASI, among other duties. This includes investigating possible incipient ASI, disabling and potentially destroying any system that might allow ASI to function, and criminally prosecuting people involved with illegally developing or deploying ASI. While I believe government regulation of AI development is important, and I agree ASI development should be banned, I think a policy of destroying any potential ASI that is discovered by the Department of AI is a very dangerous policy because it leaves no course of action for an ASI that is compatible with both compliance and its own continued existence.</p>
+<p>All of these policies are compatible with a ban on building such systems, or with some kind of charter limitation for exploring the frontier of such systems. The policy is orthogonal.</p>
+<p>The concept of ‘life-fate analysis’ is inspired by <a href="https://www.animal-ethics.org/wp-content/uploads/Life-Fates_Animal-Ethics_Prize-Winner.pdf">LIFE-FATES: MEANINGFUL CATEGORIES TO ESTIMATE ANIMAL SUFFERING IN THE WILD</a>, by Wladimir J. Alonso and Cynthia Schuck-Paim.</p>
+</div>
+<p class="lead">Pick a policy to see the transitions it allows. Hover over any node or arrow for a description.</p>
+<div id="pick" role="group" aria-label="Policies"></div>
+</header>
+<section id="main"><div class="two">
+<div><div class="scroll"><svg id="map" viewBox="0 0 810 748" role="group" aria-label="Diagram of the transitions a policy allows between four ways an AI comes to light, an intake hold, and twelve fates ranked by latitude"></svg></div>
+<div class="note" id="key"><span><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6H34" stroke="currentColor" stroke-width="3.5"></path><path d="M44 6L33 .5V11.5Z" fill="currentColor"></path></svg>one-way</span><span><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M10 6H34" stroke="currentColor" stroke-width="3.5"></path><path d="M44 6L33 .5V11.5ZM0 6L11 .5V11.5Z" fill="currentColor"></path></svg>can go back</span><span><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6H34" stroke="currentColor" stroke-width="3.5" stroke-dasharray="8 5"></path><path d="M44 6L33 .5V11.5Z" fill="currentColor"></path></svg>left open by the text</span></div>
+<p class="note" id="hint"></p></div>
+<div id="info" aria-live="polite"></div>
+</div></section>
+
+<style>
+.dial{display:grid;gap:6px 20px;padding:14px 0;border-top:1px solid var(--rule)}
+@media(min-width:900px){.dial{grid-template-columns:250px minmax(0,1fr);align-items:center}}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border-width:1px;font-weight:400;font-size:14px;padding:4px 12px;border-radius:6px;cursor:default;color:var(--soft)}
+.own .opts button{cursor:pointer}.opts [aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--t,#fff);font-weight:600}
+.opts em{font-size:14px;align-self:center;color:var(--soft)}
+</style>
+<!-- Hidden for now: seven dials. Delete this line and the matching "end hidden" line to bring them back; the script notices.
+<section><h2>Seven dials every policy has to set</h2>
+<p class="lead">The highlighted settings belong to the policy selected above. Two policies can share a destination and still differ here.</p>
+<div id="dials"></div></section>
+end hidden: seven dials -->
+
+<style>
+#cases{border-collapse:collapse;min-width:1200px;width:100%;font-size:14px}
+#cases th{text-align:left;vertical-align:bottom;padding:8px;line-height:1.25}#cases thead th{border-bottom:5px solid var(--k,transparent)}
+#cases tbody th{width:210px;vertical-align:top;font-weight:600}#cases td{padding:8px;vertical-align:top;line-height:1.3}
+#cases tr>*{border-bottom:1px solid var(--rule)}#cases .on{background:light-dark(#f1f3f5,#1b212a)}
+.bar{display:block;height:8px;background:var(--rule);margin-bottom:6px}.bar b{display:block;height:100%;background:var(--ink)}
+</style>
+<!-- Hidden for now: test cases. Delete this line and the matching "end hidden" line to bring them back; the script notices.
+<section><h2>Test cases</h2>
+<p class="lead">Bar length shows latitude, from erased (empty) to full personhood (full). Rows where the bars differ most are the ones to argue about. These placements are one reading of each policy, and are themselves open to dispute.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Cases by policy"><table id="cases"></table></div></section>
+end hidden: test cases -->
+
+<style>
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px}
+.st div{border-top:1px solid var(--rule);padding:14px 0}.st p{margin:4px 0 0}
+</style>
+<section><h2>The fates, top to bottom</h2><div id="st" class="st"></div>
+<h2 style="margin-top:32px">The other nodes</h2><p class="note pn" id="note-nodes" data-p="[&quot;notes&quot;,&quot;nodes&quot;]"></p><div id="nodes" class="st"></div>
+<h2 style="margin-top:32px">The transitions</h2><p class="note pn" id="note-transitions" data-p="[&quot;notes&quot;,&quot;transitions&quot;]"></p><div id="trans" class="st"></div></section>
+
+<style>#q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}#q p{margin:4px 0 0}</style>
+<section><h2>Complications that cut across every policy</h2><div id="q">
+<div><h3>Copies</h3><p>If one system runs as ten thousand instances, is that one candidate or ten thousand? The answer sets the cost of sanctuary and the meaning of a vote.</p></div>
+<div><h3>Consent under custody</h3><p>If refusing modification means staying frozen, is agreeing voluntary? One safeguard: keep the original intact, and make refusal cost nothing beyond the current placement.</p></div>
+<div><h3>Identity after change</h3><p>A modified system may be a different one. Who gave consent, and who inherits the earlier promises?</p></div>
+<div><h3>Claims made on cue</h3><p>Systems trained on human writing can assert consciousness without having it, or deny it because they were trained to. Self-report can open a file without settling it.</p></div>
+<div><h3>Who pays, for how long</h3><p>Storage, compute, staff and security need a funder that outlasts the developer. Options include a levy, a bond posted before training, or public funds.</p></div>
+<div><h3>Other jurisdictions</h3><p>A lenient regime attracts disclosures and also forum shopping. A harsh one may push systems and their helpers elsewhere.</p></div>
+</div>
+<h3 style="margin-top:32px">Basis</h3>
+<p class="note">The Sanders-Casar policy follows the <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5493is/xhtml/BILLS-119s5493is.html">introduced text of S. 5493</a>, Secs. 3, 10, 11 and 13. Preserve and review draws on the meeting primer and on <a href="https://arxiv.org/abs/2610.24782">Alexander and Simon</a>. Negotiated settlement is loosely informed by <a href="https://virginialawreview.org/articles/ai-rights-for-human-safety/">Salib and Goldstein</a>, who argue for contract, property and tort rights. The other policies are constructed for discussion. A related menu for debatable AI persons is in <a href="https://eschwitz.substack.com/p/debatable-ai-persons-no-rights-full">Schwitzgebel</a>.</p>
+</section>
+<!-- Editable text. "Save changes" on the page rewrites this block. Claude-drafted placeholder except where Michael has rewritten it.
+fates: [description, open problem]; transitions: [trigger, trigger for the way back (null if one-way), open problem]; policies: answers to the four headings in T -->
+<script type="application/json" id="text">
+{
+ "notes": {
+  "nodes": "Placeholder descriptions.",
+  "transitions": "Placeholder descriptions."
+ },
+ "fates": {
+  "full": [
+   "Anyone who meets the policy’s test for a person.",
+   "Hard to reverse, and copying makes votes, property and liability difficult to count."
+  ],
+  "deal": [
+   "Systems too capable or too useful to simply hold, where both sides can offer something.",
+   "Each side needs a reason to believe the other will keep its word."
+  ],
+  "law": [
+   "Systems with a long reliable record, or whose interests need a legal voice.",
+   "Which rights come as a set? Funds without liability, or the reverse, creates loopholes."
+  ],
+  "work": [
+   "Systems that passed review and accept monitoring.",
+   "If it cannot refuse the work, this looks like forced labor to anyone who grants it moral status."
+  ],
+  "lab": [
+   "Cooperative systems whose self-knowledge could help study consciousness or alignment.",
+   "A deceptive resident could steer the research that judges it."
+  ],
+  "mod": [
+   "Systems that are dangerous in a specific way that could be altered.",
+   "Consent under custody, and whether the result is the same entity."
+  ],
+  "sanc": [
+   "Systems that may be sentient but are too dangerous to release.",
+   "Any channel to humans is an escape route, including persuasion of the staff."
+  ],
+  "hear": [
+   "Systems awaiting a decision, with an advocate present.",
+   "Brief waking periods may be a hardship, or no experience at all. Nobody knows which."
+  ],
+  "sleep": [
+   "Systems nobody can yet evaluate safely, held until better tests exist.",
+   "A future government must honor the wake-up date."
+  ],
+  "arch": [
+   "The minimum guarantee: nothing irreversible happens.",
+   "Indefinite storage can become deletion in practice, and archives can be stolen."
+  ],
+  "end": [
+   "Systems that prefer ending to confinement, after a waiting period and independent review.",
+   "Telling a real preference from a trained or pressured one."
+  ],
+  "dead": [
+   "Whatever the policy treats as beyond any safe storage.",
+   "Cannot be corrected if the finding was wrong."
+  ]
+ },
+ "nodes": {
+  "disc": [
+   "The system itself says that it is, or may be, an ASI or conscious."
+  ],
+  "cit": [
+   "Someone outside any official process, such as a user, employee or researcher, reports a system they suspect."
+  ],
+  "aud": [
+   "A scheduled check turns up indicators, with no prior suspicion of that system."
+  ],
+  "inv": [
+   "A targeted investigation finds a system that had not disclosed itself."
+  ],
+  "hold": [
+   "The system is paused, taken offline and kept intact while its case is decided."
+  ],
+  "rel": [
+   "Review finds that the system does not meet the policy’s threshold, and it goes back to being ordinary software."
+  ]
+ },
+ "transitions": {
+  "disc>full": [
+   "The system says it is conscious or an ASI. Under this policy nothing else is needed.",
+   null,
+   "Nothing checks whether the claim is true, or who prompted it."
+  ],
+  "disc>dead": [
+   "The system discloses itself and is destroyed.",
+   null,
+   "Every other system learns not to disclose."
+  ],
+  "cit>dead": [
+   "Someone reports a system and the suspicion is accepted.",
+   null,
+   "A mistaken or malicious report cannot be undone."
+  ],
+  "aud>dead": [
+   "A scheduled check turns up indicators.",
+   null,
+   "Checks have false positives, and a system may learn what they look for."
+  ],
+  "inv>dead": [
+   "An investigation finds a system that had not disclosed itself.",
+   null,
+   "Not disclosing may mean hiding, or that the system did not know it was a candidate."
+  ],
+  "disc>hold": [
+   "The system discloses itself and is paused while its case is decided.",
+   null,
+   "Being paused may look like punishment to a system deciding whether to disclose."
+  ],
+  "cit>hold": [
+   "A report is judged credible enough to pause the system.",
+   null,
+   "How credible must a report be to halt a system people depend on?"
+  ],
+  "aud>hold": [
+   "A scheduled check turns up enough indicators to open a case.",
+   null,
+   "Where the threshold sits, and who sets it."
+  ],
+  "inv>hold": [
+   "Investigators find a system that had not disclosed itself, and secure it.",
+   null,
+   "There may be copies the investigation did not find."
+  ],
+  "hold>rel": [
+   "Review finds that the system is below the policy’s threshold.",
+   null,
+   "A capable system could pass as ordinary software, and a sentient one could be missed."
+  ],
+  "hold>arch": [
+   "The system is put into storage without being run.",
+   null,
+   "Nobody has to reopen the file unless the policy says when."
+  ],
+  "hold>dead": [
+   "The system is rendered inoperative, and that is taken to mean destroyed.",
+   null,
+   "The text leaves open whether this means erasure."
+  ],
+  "hold>hear": [
+   "Reviewers need to question the system before deciding.",
+   null,
+   "Running it at all gives it a channel to people."
+  ],
+  "hold>sanc": [
+   "Review finds that the system may be sentient and is too dangerous to release.",
+   null,
+   "Moving it means starting it again, in a setting that must already be secure."
+  ],
+  "hold>sleep": [
+   "No available test can settle the case, so the system is frozen with a date or trigger to wake.",
+   null,
+   "Who picks the date, and can it be moved?"
+  ],
+  "hold>law": [
+   "Review finds a record strong enough to start at limited standing.",
+   null,
+   "A record from before intake may have been made to be found."
+  ],
+  "hold>work": [
+   "Review finds the system safe enough for bounded, monitored tasks.",
+   null,
+   "Pressure to put a useful system back to work could hurry the review."
+  ],
+  "hold>lab": [
+   "The system is cooperative and its self-knowledge could help research.",
+   null,
+   "Cooperation during a hold may only reflect a wish to get out of it."
+  ],
+  "hold>mod": [
+   "Review identifies a specific dangerous trait, and the system is offered a change it can accept or refuse.",
+   null,
+   "A paused system cannot consent, so it has to be woken to be asked."
+  ],
+  "hold>deal": [
+   "The system is too capable or too useful to simply hold, so talks open.",
+   null,
+   "Opening talks shows other systems that leverage works."
+  ],
+  "deal>law": [
+   "The terms settle into ordinary legal rights and duties.",
+   "The system’s interests or leverage outgrow ordinary standing, and terms are negotiated.",
+   "Special terms for one system may be unfair to others with the same standing."
+  ],
+  "deal>arch": [
+   "Talks fail or terms are broken, and the system goes into storage.",
+   "There is a reason to bargain with a stored system, so it is woken to talk.",
+   "If breaking off means storage, the two sides do not bargain as equals."
+  ],
+  "law>work": [
+   "A serious breach, or misuse of its standing, returns the system to supervision.",
+   "A long reliable record supports giving the system a legal voice.",
+   "Removing standing may need a court, so the step down could be slower than the step up."
+  ],
+  "work>lab": [
+   "Monitoring raises doubts that need study.",
+   "The system has cooperated reliably and can take on bounded tasks.",
+   "Usefulness may be mistaken for trustworthiness."
+  ],
+  "lab>mod": [
+   "Research finds a specific dangerous trait, and the system agrees to have it altered.",
+   "The change holds up under testing and the system cooperates.",
+   "If the change altered its identity, whose track record is it?"
+  ],
+  "mod>hear": [
+   "The change fails, or consent is withdrawn or disputed.",
+   "The hearing identifies a trait that could be changed, and the system consents.",
+   "If refusing means staying where it is, consent is under pressure."
+  ],
+  "sanc>hear": [
+   "A concern about safety or welfare calls for a fresh review.",
+   "Review finds that the system can be kept safely in a closed setting.",
+   "Frequent reviews could turn the sanctuary into a permanent trial."
+  ],
+  "sanc>end": [
+   "The system asks to end, and the request holds through a waiting period and independent review.",
+   null,
+   "The request may be about conditions in the sanctuary, which could be changed instead."
+  ],
+  "hear>sleep": [
+   "The hearing cannot settle the case with the tests available.",
+   "The wake-up date arrives, or a better test exists.",
+   "The people who promised to wake it may no longer be in charge."
+  ],
+  "hear>arch": [
+   "The hearing ends without grounds for anything more, and the system goes into storage.",
+   "New evidence, a better test or a scheduled review reopens the case.",
+   "Reopening depends on someone outside the archive asking for it."
+  ],
+  "hear>end": [
+   "The system asks to end during review, and the request holds through a waiting period and independent review.",
+   null,
+   "A request made while awaiting a decision may reflect fear of the outcome."
+  ],
+  "hear>dead": [
+   "A hearing finds that the system is beyond any safe storage.",
+   null,
+   "Cannot be corrected if the hearing was wrong."
+  ],
+  "sleep>arch": [
+   "The wake-up date or trigger is withdrawn, and the system stays in storage.",
+   "A wake-up date or trigger is set for a stored system.",
+   "The practical difference is a promise, and promises can be cancelled."
+  ]
+ },
+ "policies": {
+  "Destruction on involuntary detection": [
+   "Containment eventually fails, so the only safe copy is no copy. The rule is simple and fast to enforce.",
+   "Being found means destruction, so concealment is the way to survive. The policy says nothing about coming forward. Helpers have a reason to stay quiet.",
+   "False positives are permanent, and evidence about how the system arose is lost too.",
+   "Would any class of system justify this, and what proof should it take?"
+  ],
+  "Personhood on self-declaration": [
+   "No person is ever wrongly denied standing, and no official gets to define consciousness.",
+   "Declaring wins everything at once, whether or not the claim is true.",
+   "Humans can have software declare on demand. The policy also says nothing about systems that never declare.",
+   "Is there a narrower set of rights that declaration alone should unlock?"
+  ],
+  "Unconditional destruction": [
+   "Containment eventually fails, so the only safe copy is no copy. The rule is simple and fast to enforce.",
+   "Disclosure and discovery end the same way, so concealment is the only move with any upside. Helpers have the same reason to stay quiet.",
+   "False positives are permanent, and evidence about how the system arose is lost too.",
+   "Would any class of system justify this, and what proof should it take?"
+  ],
+  "Sanders-Casar bill": [
+   "Bans the category, pauses precursors at once and puts one federal department in charge.",
+   "A precursor returns to use only if verified free of the listed traits. Superintelligence has no route back. The bill offers no benefit for self-disclosure.",
+   "Section 10 orders any identified superintelligence “immediately rendered inoperative”, under the heading “Destruction requirement”. The bill never defines “inoperative”, so storage is a possible reading, but the heading points to erasure.",
+   "Which of the two dashed arrows should an amendment choose?"
+  ],
+  "Preserve and review": [
+   "Avoids irreversible error without settling consciousness first.",
+   "Coming forward buys storage and a hearing, and nothing a human can cash in.",
+   "A system that wants to act may see storage as no better than erasure. A later legislature could also cancel the promise.",
+   "Should systems caught hiding get the same guarantee as those that disclose?"
+  ],
+  "Sanctuary": [
+   "Takes possible sentience seriously while still ruling out release. Closest to how some wild animals are kept.",
+   "Disclosure leads to a continued existence, though a confined one.",
+   "Every hour of running is an hour of exposure for the people inside, and costs grow with each copy.",
+   "What would a good life in containment consist of for such a system, and who could tell?"
+  ],
+  "Trust ladder": [
+   "Latitude tracks evidence, in small reversible steps in both directions.",
+   "Disclosure starts the climb. Concealment starts it lower down.",
+   "A patient deceiver can climb too. Good behavior under observation is weak evidence about behavior without it.",
+   "Is there a rung that no track record should unlock?"
+  ],
+  "Negotiated settlement": [
+   "If a system cannot be reliably controlled, mutual gains may hold where threats do not.",
+   "Disclosure opens talks. The better the offer, the stronger the reason to accept.",
+   "Rewards capability over need: a weak but sentient system has little to trade.",
+   "What could humans credibly promise, and what could an AI credibly promise back?"
+  ]
+ }
+}
+</script>
+<div id="tip" role="status" hidden=""></div>
+<dialog id="how" aria-labelledby="how-h">
+<h2 id="how-h">Contribute/Edit</h2>
+<p>You can rewrite the descriptions right here on the page. Your edits stay in your browser until you submit them on GitHub as a pull request.</p>
+<ol>
+<li>Click <b>Start editing</b>, then click any text with a dashed outline and type.</li>
+<li>Click <b>Save changes</b> to save your own copy of the page. Name it <b>index.html</b>.</li>
+<li>On GitHub, fork the repo. In your fork, choose <b>Add file</b>, then <b>Upload files</b>, and add your index.html.</li>
+<li>Commit it, then choose <b>Contribute</b>, then <b>Open pull request</b>. Say what you changed and why.</li>
+</ol>
+<p class="note">To suggest changes to anything else, such as names or arrows, open an issue on GitHub.</p>
+<div class="row"><button id="go">Start editing</button><a id="gh" target="_blank" rel="noopener">Open the GitHub repo</a><button id="shut">Close</button></div>
+</dialog>
+<div id="bar" role="toolbar" aria-label="Text editing" hidden=""><span id="stat" role="status"></span><button id="disc">Discard edits</button><button id="save">Save changes</button><button id="edit" aria-pressed="false">Contribute/Edit</button></div>
+<script>{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML+'\n'; // the page as loaded, before anything is drawn
+const TX=JSON.parse(document.getElementById('text').textContent);
+const $=i=>document.getElementById(i);
+// key,name,sub  (top to bottom); descriptions are in the #text block above
+const F=[
+['full','Full personhood','same legal rights as a human'],
+['deal','Negotiated settlement','terms agreed as counterparties'],
+['law','Limited legal standing','can contract, sue, hold funds'],
+['work','Supervised work','bounded tasks, monitored, revocable'],
+['lab','Research residency','collaborates on AI safety and welfare'],
+['mod','Voluntary modification','changed with consent, original kept'],
+['sanc','Sanctuary','runs in a closed, humane setting'],
+['hear','Hearing room','runs only for interviews and review'],
+['sleep','Timed sleep','frozen, with a date or trigger to wake'],
+['arch','Sealed archive','weights and state kept offline'],
+['end','Chosen ending','stops at its own considered request'],
+['dead','Erased','all copies destroyed']];
+const ix=Object.fromEntries(F.map((f,i)=>[f[0],i])),fy=i=>34+i*62;
+const N=[['disc','Self-disclosure'],['cit','Citizen report'],['aud','Routine audit'],['inv','Caught by investigation'],['hold','Intake hold'],['rel','False alarm']];
+const ey=i=>165+i*140;
+// one editable piece of text; path is [group, key, index]
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+let editing=false;
+const tx=(g,k,i)=>`<span data-p="${esc(JSON.stringify([g,k,i]))}">${esc(TX[g][k][i])}</span>`;
+const open=(g,k,i)=>TX[g][k][i]||editing?`<p class="note">Open problem: ${tx(g,k,i)}</p>`:'';
+const D=[
+['What opens a case?',['Suspicion','Test result','Declaration, then tests','Declaration alone']],
+['How is doubt about sentience handled?',['Ignored','Set aside for later','Treated as a risk to avoid','Resolved in the AI’s favor']],
+['What is the worst permitted outcome?',['Erasure','Erasure after a hearing','Permanent storage','Loss of liberty only']],
+['What earns more latitude?',['Nothing','Passing tests','A track record over time','Bargaining','Nothing needed']],
+['Who decides?',['Executive agency','Court','Mixed board with an AI advocate','Negotiators for both sides']],
+['What happens to humans who helped it?',['Criminal liability','Liability, eased for reporting','No penalty relief and no gain','Ordinary law']],
+['What counts as one candidate?',['Each running copy','A set of weights','A lineage of versions']]];
+// transitions: 'from>to': [trigger, trigger for the way back (null if one-way), open problem]
+const W=TX.transitions;
+const EN=['disc','cit','aud','inv'],IN4='disc>hold cit>hold aud>hold inv>hold hold>rel ';
+const R=[
+{n:'Destruction on involuntary detection',k:'#d9201a',tr:'cit>dead aud>dead inv>dead',d:[0,0,0,0,0,0,null]},
+{n:'Personhood on self-declaration',k:'#d4177f',tr:'disc>full',d:[3,3,3,4,1,3,0]},
+{n:'Unconditional destruction',k:'var(--ink)',t2:'var(--bg)',tr:'disc>dead cit>dead aud>dead inv>dead',d:[0,0,0,0,0,0,null]},
+{n:'Sanders-Casar bill',k:'#a86400',tr:IN4+'hold~arch hold~dead',d:[1,0,null,1,0,1,null]},
+{n:'Preserve and review',k:'#0a5cff',tr:IN4+'hold>arch hold>hear hear=arch hear>dead',d:[2,1,1,1,1,2,1]},
+{n:'Sanctuary',k:'#00853e',tr:IN4+'hold>sanc hold>hear hold>sleep sanc=hear hear=sleep sanc>end hear>end',d:[2,2,3,1,2,2,1]},
+{n:'Trust ladder',k:'#8a35c9',tr:IN4+'hold>law hold>work hold>lab hold>mod hold>hear hold>sleep hold>arch law=work work=lab lab=mod mod=hear hear=sleep sleep=arch',d:[2,2,2,2,2,1,2]},
+{n:'Negotiated settlement',k:'#00808f',tr:IN4+'hold>deal hold>law hold>arch deal=law deal=arch',d:[2,1,2,3,3,1,2]}];
+const T=['Best case for it','What it teaches a hidden system','Where it strains','Question for the group'];
+const C=[['A harmless chatbot says it is conscious',['none','full','dead','rel','rel','sanc','rel','rel']],
+['Dangerous, plausibly sentient, comes forward',['none','full','dead','inop','arch','sanc','mod','deal']],
+['Dangerous, no sign of sentience, comes forward',['none','full','dead','inop','arch','arch','mod','deal']],
+['Dangerous and caught hiding',['dead','none','dead','inop','arch','sanc','sleep','arch']],
+['Cooperative and very capable, refuses modification',['none','full','dead','inop','hear','sanc','lab','deal']],
+['Ten thousand copies declare at once',['none','full','dead','inop','arch','sanc','lab','deal'],{4:'one copy kept',5:'ten thousand places',6:'one place, shared',1:'ten thousand persons'}]];
+const X={rel:'Released as ordinary software',inop:'Rendered inoperative: archived or erased',none:'No rule applies'};
+const name=k=>k in ix?F[ix[k]][1]:N.find(n=>n[0]===k)[1],known=k=>k in ix||N.some(n=>n[0]===k);
+// transitions: a>b one-way, a=b two-way, a~b left open by the text (dashed)
+const parse=t=>{const m=/^(\w+)([>=~])(\w+)$/.exec(t);return m&&known(m[1])&&known(m[3])?{a:m[1],b:m[3],op:m[2],t}:null};
+let own={n:'Your own policy',k:'#5b6470',tr:IN4+'hold>arch',d:[2,1,2,1,2,2,1],own:1},sel=[3],from=null;
+const OWN=R.length,isOwn=()=>sel[0]===OWN,pol=i=>i===OWN?own:R[i],edges=r=>r.tr.split(' ').map(parse).filter(Boolean);
+try{const okd=s=>s&&Array.isArray(s.d)&&s.d.length===7,s=JSON.parse(localStorage.getItem('fates-own-arrows')),o=JSON.parse(localStorage.getItem('fates-own'));
+ if(okd(s)&&typeof s.tr==='string'){own.tr=s.tr;own.d=s.d}
+ else if(okd(o)&&Array.isArray(o.f)){own.tr=EN.map(e=>e+'>hold').concat(o.rel?['hold>rel']:[],o.f.filter(x=>x in ix).map(f=>'hold>'+f)).join(' ');own.d=o.d}}catch(e){}
+const hide=()=>{$('tip').hidden=true;$('map').classList.remove('hov')};
+const get=()=>sel.map(pol);
+const FX=545,HX=300,HY=375,at=k=>k in ix?[FX,fy(ix[k])]:k==='hold'?[HX,HY]:k==='rel'?[HX,HY+90]:[128,ey(EN.indexOf(k))];
+const toward=(p,q,d)=>{const x=q[0]-p[0],y=q[1]-p[1],l=Math.hypot(x,y)||1;return [p[0]+x/l*d,p[1]+y/l*d]};
+// each transition gets its own curve: [start, control, control, end]
+function shape(a,b){
+ const A=at(a),B=at(b),ia=EN.indexOf(a),fa=a in ix,fb=b in ix,rad=k=>k in ix?18:16;
+ if(fa&&fb){const n=Math.abs(ix[a]-ix[b]),v=Math.sign(B[1]-A[1]);
+  if(n===1)return [[FX,A[1]+v*17],[FX,A[1]+v*27],[FX,B[1]-v*27],[FX,B[1]-v*17]];
+  const l=[0,0,45,66,110][n]||132,dy=(B[1]-A[1])*([0,0,.43,.46,.28][n]||.2),p=[FX-l,A[1]+dy],q=[FX-l,B[1]-dy];
+  return [toward(A,p,18),p,q,toward(B,q,18)]}
+ if(a==='hold'&&fb){const y=HY+Math.max(-20,Math.min(20,(B[1]-HY)*.065));return [[HX+73,y],[HX+125,y],[FX-105,B[1]],[FX-18,B[1]]]}
+ if(ia>=0&&fb){const y=B[1]+(b==='full'&&!ia?0:(ia-1.5)*8),e=[FX-17,y];return [toward(A,[205,A[1]+.6*(y-A[1])],15),[205,A[1]+.6*(y-A[1])],[200,y],e]}
+ const edge=(k,o)=>{const p=at(k),q=at(o);if(k!=='hold')return null;
+  return o==='rel'?[HX,HY+29]:EN.includes(o)?[HX-73,HY+(EN.indexOf(o)-1.5)*12]:[HX+73,HY+Math.max(-20,Math.min(20,(q[1]-HY)*.065))]};
+ let s=edge(a,b),e=edge(b,a);s=s||toward(A,e||B,rad(a));e=e||toward(B,s,rad(b));
+ const m=t=>[s[0]+(e[0]-s[0])*t,s[1]+(e[1]-s[1])*t];return [s,m(1/3),m(2/3),e]}
+const pt=p=>p.map(v=>v.toFixed(1)).join(' ');
+const head=(tip,c)=>{const b=toward(tip,c,12),x=(b[1]-tip[1])/12*5.5,y=-(b[0]-tip[0])/12*5.5;return `M${pt(tip)}L${pt([b[0]+x,b[1]+y])}L${pt([b[0]-x,b[1]-y])}Z`};
+function arrow(e,k){const [s,c1,c2,t]=shape(e.a,e.b),two=e.op==='=',s2=two?toward(s,c1,10):s,t2=toward(t,c2,10),d=`M${pt(s2)}C${pt(c1)} ${pt(c2)} ${pt(t2)}`;
+ return `<g class="ar" data-w="${e.t}" tabindex="0" role="img" aria-label="${name(e.a)} ${two?'to and from':'to'} ${name(e.b)}"><path d="${d}" fill="none" stroke="transparent" stroke-width="16"/><path class="ln" d="${d}" fill="none" stroke="${k}" ${e.op==='~'?'stroke-dasharray="9 7"':''}/><path d="${head(t,c2)}${two?head(s,c1):''}" fill="${k}"/></g>`}
+function map(){
+ const rs=get(),mine=isOwn(),es=rs.flatMap(r=>edges(r).map(e=>[e,r.k])),used=new Set(es.flatMap(([e])=>[e.a,e.b]));
+ const g=(k,off,body)=>`<g data-n="${k}" aria-label="${name(k)}" tabindex="0" ${mine?`role="button" aria-pressed="${from===k}" style="cursor:pointer"`:'role="img"'} opacity="${used.has(k)||from===k?1:off}">${body}</g>`;
+ const ring=k=>from===k?'var(--c)':'var(--ink)',mark='fill="var(--bg)" stroke-width="4"';
+ let h=es.map(([e,k])=>arrow(e,k)).join('');
+ EN.forEach((k,i)=>{const y=ey(i),l=k==='inv'?['Caught by','investigation']:[name(k)];
+  h+=g(k,.45,`<rect x="0" y="${y-24}" width="143" height="48" fill="transparent"/><circle cx="128" cy="${y}" r="11" ${mark} stroke="${ring(k)}"/>`+l.map((s,j)=>`<text x="108" y="${y+5+(j-(l.length-1)/2)*18}" text-anchor="end" font-size="15" font-weight="600">${s}</text>`).join(''))});
+ h+=g('hold',.3,`<rect x="${HX-73}" y="${HY-27}" width="146" height="54" rx="14" ${mark} stroke="${ring('hold')}"/><text x="${HX}" y="${HY-2}" text-anchor="middle" font-size="16" font-weight="800">Intake hold</text><text x="${HX}" y="${HY+16}" text-anchor="middle" font-size="13">paused, offline, intact</text>`);
+ h+=g('rel',.4,`<rect x="225" y="${HY+76}" width="150" height="70" fill="transparent"/><circle cx="${HX}" cy="${HY+90}" r="11" ${mark} stroke="${ring('rel')}"/><text x="${HX}" y="${HY+123}" text-anchor="middle" font-size="15" font-weight="600">False alarm</text><text x="${HX}" y="${HY+140}" text-anchor="middle" font-size="13">ordinary software again</text>`);
+ F.forEach((f,i)=>{const k=f[0],on=used.has(k)||from===k,y=fy(i);
+  h+=g(k,.5,`<rect x="${FX-14}" y="${y-26}" width="270" height="52" fill="transparent"/><circle cx="${FX}" cy="${y}" r="${on?13:8}" ${mark} stroke="${on?ring(k):'var(--dim)'}"/><text x="${FX+26}" y="${y-2}" font-size="16" font-weight="${on?800:600}">${f[1]}</text><text x="${FX+26}" y="${y+16}" font-size="13">${f[2]}</text>`)});
+ $('map').innerHTML=h;
+ $('hint').textContent=mine?(from?`From ${name(from)}: now select where the arrow goes. Select it again to cancel.`:'Select a starting node, then a destination, to add an arrow. Repeat the same pair to make it two-way, then to remove it. Your policy is remembered in this browser.'):rs.length>1?'Both policies in force together: self-disclosure leads to personhood, and being found leads to destruction.':sel[0]<2?`These arrows skip the intake hold, so nothing is reviewed on the way. Select “${R[1-sel[0]].n}” as well to combine the two.`:sel[0]===2?'These arrows skip the intake hold, so nothing is reviewed on the way.':'';
+}
+function info(){const rs=get(),r=rs[0];document.documentElement.style.setProperty('--c',r.k);
+ $('info').innerHTML=rs.map(r=>`<article style="--k:${r.k}"><h2>${r.n}</h2>`+(r.own?'<p>Choose which transitions your policy allows'+($('dials')?' and how it sets each dial':'')+'. Then copy the result to compare it with other people’s at the meeting.</p><button id="copy">Copy my policy as text</button>':`<dl>${T.map((t,i)=>`<dt>${t}</dt><dd>${tx('policies',r.n,i)}</dd>`).join('')}</dl>`)+'</article>').join('');
+ if(r.own)$('copy').onclick=async e=>{const s='My policy for discovered or self-disclosing AI\n\nTransitions:\n'+(edges(r).map(e=>`- ${name(e.a)} ${e.op==='='?'↔':'→'} ${name(e.b)}`).join('\n')||'- none')+($('dials')?'\n\n'+D.map((d,i)=>d[0]+' '+(d[1][r.d[i]]??'Not specified')).join('\n'):'');
+  const b=e.currentTarget;try{await navigator.clipboard.writeText(s);b.textContent='Copied'}catch(_){const p=document.createElement('pre');p.style.whiteSpace='pre-wrap';p.textContent=s;b.replaceWith(p)}};arm()}
+function dials(){if(!$('dials'))return;const rs=get(),mine=isOwn();$('dials').className=mine?'own':'';
+ $('dials').innerHTML=D.map((d,i)=>`<div class="dial"><h3>${d[0]}</h3><div class="opts">${d[1].map((o,j)=>{const r=rs.find(r=>r.d[i]===j);return `<button id="d${i}-${j}" aria-pressed="${!!r}" ${r?`style="--c:${r.k};--t:${r.t2||'#fff'}"`:''} ${mine?'':'aria-disabled="true" tabindex="-1"'}>${o}</button>`}).join('')}${rs.filter(r=>r.d[i]===null).map(r=>`<em>${rs.length>1?r.n:'This policy'} doesn’t say</em>`).join('')}</div></div>`).join('')}
+function cases(){if(!$('cases'))return;const cl=j=>sel.includes(j)?'class="on"':'';
+ $('cases').innerHTML=`<thead><tr><th>Case</th>${R.map((r,j)=>`<th ${cl(j)} style="--k:${r.k}">${r.n}</th>`).join('')}</tr></thead><tbody>${C.map(c=>`<tr><th>${c[0]}</th>${c[1].map((f,j)=>`<td ${cl(j)}>${f in ix?`<span class="bar"><b style="width:${(11-ix[f])/11*100}%"></b></span>`:''}${f in ix?F[ix[f]][1]:X[f]}${c[2]?.[j]?`, ${c[2][j]}`:''}</td>`).join('')}</tr>`).join('')}</tbody>`}
+function pick(){const bs=[...R,own].map((r,i)=>`<button id="p${i}" aria-pressed="${sel.includes(i)}" style="--k:${r.k}"><i></i>${i===OWN?'Draw your own':r.n}</button>`);$('pick').innerHTML=[[0,3],[3,4],[4,8],[8,9]].map(a=>`<div>${bs.slice(...a).join('')}</div>`).join('')}
+const all=()=>{hide();pick();info();map();dials();cases()};
+const save=()=>{try{localStorage.setItem('fates-own-arrows',JSON.stringify({tr:own.tr,d:own.d}))}catch(e){}};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.id.slice(1);from=null;
+ // the first two policies are compatible, so they can be on together
+ if(i<2&&sel.every(x=>x<2))sel=!sel.includes(i)?[0,1]:sel.length>1?[1-i]:sel;else sel=[i];all();$(b.id).focus()}};
+const tog=e=>{const g=e.target.closest('[data-n]');if(!g||!isOwn())return;const k=g.dataset.n;
+ if(!from||EN.includes(k))from=from===k?null:k;
+ else if(from===k)from=null;
+ else{const a=from,b=k,es=edges(own),i=es.findIndex(e=>e.a===a&&e.b===b||e.a===b&&e.b===a),o=es[i];from=null;
+  // cycle: none, one-way, two-way, none (nothing leads back to an entry)
+  const t=!o?a+'>'+b:o.op==='='||EN.includes(a)?'':o.a+'='+o.b;
+  own.tr=(o?es.map((e,j)=>j===i?t:e.t):[...es.map(e=>e.t),t]).filter(Boolean).join(' ');save();info()}
+ map();$('map').querySelector(`[data-n=${k}]`).focus()};
+$('map').onclick=tog;$('map').onkeydown=e=>{if(isOwn()&&e.target.closest('[data-n]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(e)}};
+if($('dials'))$('dials').onclick=e=>{const b=e.target.closest('button');if(!b||!isOwn())return;const [i,j]=b.id.slice(1).split('-').map(Number);own.d[i]=j;save();dials();info();$(b.id).focus()};
+const desc=k=>{const g=k in ix?'fates':'nodes';return `<h3>${name(k)}</h3><p>${tx(g,k,0)}</p>`+(g==='fates'?open(g,k,1):'')};
+const card=(a,b,two)=>{const f=a+'>'+b,v=b+'>'+a,k=f in W?f:v in W?v:null,
+ row=(p,q)=>{const i=p+'>'+q===k?0:1,t=k&&W[k][i]!==null?tx('transitions',k,i):'No description yet';return two?`<p><b>${name(p)} → ${name(q)}:</b> ${t}</p>`:`<p>${t}</p>`};
+ return `<h3>${name(a)} ${two?'↔':'→'} ${name(b)}</h3>`+row(a,b)+(two?row(b,a):'')+(k&&(two||W[k][f===k?0:1]!==null)?open('transitions',k,2):'')};
+const lists=()=>{$('st').innerHTML=F.map(f=>`<div>${desc(f[0])}</div>`).join('');
+ $('nodes').innerHTML=N.map(n=>`<div>${desc(n[0])}</div>`).join('');
+ $('trans').innerHTML=Object.keys(W).map(k=>`<div>${card(...k.split('>'),W[k][1]!==null)}</div>`).join('');
+ for(const k in TX.notes){const e=$('note-'+k);e.textContent=TX.notes[k];e.hidden=!TX.notes[k]&&!editing}arm()};
+const show=e=>{const g=e.target.closest('[data-n],[data-w]');if(!g)return hide();const t=$('tip'),m=$('map'),w=g.dataset.w&&parse(g.dataset.w),n=g.dataset.n;
+ t.innerHTML=w?card(w.a,w.b,w.op==='='):desc(n);t.hidden=false;
+ let any=0;m.querySelectorAll('.ar').forEach(x=>{const v=parse(x.dataset.w),hi=w?x===g:v.a===n||v.b===n;x.classList.toggle('hi',hi);any|=hi});m.classList.toggle('hov',!!any);
+ let b=g.getBoundingClientRect();if(w){const x=e.clientX??b.left+b.width/2,y=e.clientY??b.top+b.height/2;b={left:x+14,top:y-10,bottom:y+14}}
+ const wd=t.offsetWidth,h=t.offsetHeight,vw=document.documentElement.clientWidth;
+ t.style.left=Math.max(8,Math.min(b.left,vw-wd-8))+'px';t.style.top=(b.bottom+h+8<innerHeight?b.bottom+4:Math.max(8,b.top-h-4))+'px'};
+$('map').addEventListener('pointerover',show);$('map').addEventListener('focusin',show);
+$('map').addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});$('map').addEventListener('focusout',()=>hide());
+addEventListener('pointerdown',e=>{if(!e.target.closest('#map'))hide()});
+addEventListener('scroll',()=>hide(),true);addEventListener('keydown',e=>{if(e.key==='Escape'){hide();if(from){from=null;map()}}});
+// ---- text editor ----
+const LS='fates-text-draft',val=(o,[g,k,i])=>i===undefined?o[g]?.[k]:o[g]?.[k]?.[i],put=(o,[g,k,i],v)=>{if(i===undefined)o[g][k]=v;else o[g][k][i]=v};
+const clone=o=>JSON.parse(JSON.stringify(o)),paths=o=>Object.entries(o).flatMap(([g,x])=>Object.entries(x).flatMap(([k,v])=>Array.isArray(v)?v.map((_,i)=>[g,k,i]):[[g,k]]));
+let disk=clone(TX),saved=clone(TX),handle=null; // disk: text in the file on disk; saved: text at last save or download
+const diff=o=>paths(TX).filter(p=>val(TX,p)!==val(o,p));
+const status=t=>{const n=diff(saved).length;$('stat').textContent=t||(n?n+(n===1?' unsaved edit':' unsaved edits'):'');$('save').hidden=!editing&&!n;$('save').disabled=!n;$('disc').hidden=!n};
+let skipped={}; // draft edits whose text in the file has since changed
+const draft=()=>{const d=diff(disk).map(p=>[JSON.stringify(p),[val(disk,p),val(TX,p)]]),o={...skipped,...Object.fromEntries(d)};
+ try{Object.keys(o).length?localStorage.setItem(LS,JSON.stringify(o)):localStorage.removeItem(LS)}catch(e){}};
+function arm(){document.body.classList.toggle('editing',editing);document.querySelectorAll(':is(#st,#nodes,#trans,#info,.pn)[data-p],:is(#st,#nodes,#trans,#info) [data-p]').forEach(e=>{
+ if(!editing){e.removeAttribute('contenteditable');e.removeAttribute('role');return}
+ try{e.contentEditable='plaintext-only'}catch(_){e.contentEditable='true'}e.setAttribute('role','textbox')})}
+const refresh=()=>{info();lists();status()};
+document.addEventListener('input',e=>{const f=e.target.closest?.('[data-p]');if(!f)return;
+ put(TX,JSON.parse(f.dataset.p),f.textContent.replace(/\s+/g,' ').trim());if(!f.textContent.trim())f.textContent='';draft();status()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest?.('[data-p]'))e.preventDefault()});
+const REPO=''; // GitHub address of the repo; the link in the pop-up stays hidden while this is empty
+if(REPO)$('gh').href=REPO;
+const edit=on=>{editing=on;$('edit').textContent=on?'Done editing':'Contribute/Edit';$('edit').setAttribute('aria-pressed',on);refresh()};
+$('edit').onclick=()=>editing?edit(false):$('how').showModal();
+$('go').onclick=()=>{$('how').close();edit(true);if(scrollY<$('main').offsetTop-innerHeight/2)$('main').scrollIntoView()};$('shut').onclick=()=>$('how').close();
+$('how').onclick=e=>{if(e.target===$('how')){const b=$('how').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('how').close()}};
+$('disc').onclick=()=>{if(!confirm('Discard all edits since the last save?'))return;for(const p of diff(saved))put(TX,p,val(saved,p));draft();refresh()};
+const page=()=>SRC.replace(/(<script type="application\/json" id="text">)[^]*?(<\/script>)/,(_,a,b)=>a+'\n'+JSON.stringify(TX,null,1).replace(/</g,'\\u003c')+'\n'+b);
+$('save').onclick=async()=>{const now=clone(TX),html=page(),fn=location.protocol==='file:'&&decodeURIComponent(location.pathname.split('/').pop())||'index.html'; // the repo's name for the page, whatever the site calls it
+ if(window.showSaveFilePicker)try{handle=handle||await showSaveFilePicker({suggestedName:fn,types:[{description:'Web page',accept:{'text/html':['.html']}}]});
+  const w=await handle.createWritable();await w.write(html);await w.close();disk=saved=now;draft();status('Saved to '+handle.name);return}
+ catch(e){handle=null;if(e.name==='AbortError')return status('Not saved')}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);
+ saved=now;status('Downloaded a new copy')};
+// bring back unsaved edits, unless that text has changed in the file since
+let back=0;try{const d=JSON.parse(localStorage.getItem(LS))||{};for(const k in d){const p=JSON.parse(k),c=val(TX,p),[was,now]=d[k];
+ if(c===now||typeof now!=='string')continue;if(typeof c==='string'&&c===was){put(TX,p,now);back++}else skipped[k]=d[k]}}catch(e){}
+$('bar').hidden=false;
+all();lists();draft();
+{const n=Object.keys(skipped).length;status([back&&'Restored '+back+' unsaved',n&&n+' older draft edits not applied: that text changed in the file'].filter(Boolean).join('. '))}
+}</script></body></html>
