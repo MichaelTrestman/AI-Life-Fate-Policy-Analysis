@@ -1,9 +1,9 @@
-# Life-fate policy towards ASI and conscious AI
+# Life-fate analysis of policy affecting ASI and conscious AI
 
 
 - **Live page:** https://michaeltrestman.github.io/ai-fates-policy.html
 - **Substack:** [How Should We Regulate AI?](https://howshouldweregulateai.substack.com/)
-- **Meeting post:** [Dec 27: Life-fate policy towards ASI and conscious AI](https://howshouldweregulateai.substack.com/p/dec-27-life-fate-policy-towards-asi)
+- **Meeting post:** [Dec 27: Life-fate analysis of policy affecting ASI and conscious AI](https://howshouldweregulateai.substack.com/p/dec-27-life-fate-policy-towards-asi)
 
 **Status:** the descriptions of the fates, nodes, transitions and policies were originally AI-drafted (Claude) placeholder text, they are there to be rewritten.
 
