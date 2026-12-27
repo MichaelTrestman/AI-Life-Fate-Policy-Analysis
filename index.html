@@ -24,12 +24,12 @@ header{padding-bottom:0}header h1{font-family:Newsreader,Georgia,serif;font-weig
 .intro{font:18px/1.45 Newsreader,Georgia,serif;text-align:justify;hyphens:auto;padding-bottom:20px;margin-bottom:20px!important;border-bottom:1px solid var(--ink)}
 .intro p{max-width:760px;margin:0 auto}.intro p+p{text-indent:1.4em}
 .intro p:first-child::first-letter{float:left;font-size:3.9em;line-height:.76;font-weight:700;padding:.07em .08em 0 0}
-#pick{display:grid;gap:8px}#pick div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pick{display:grid;gap:8px}.pick div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #tip{position:fixed;z-index:9;width:min(320px,calc(100vw - 16px));padding:12px 14px;background:var(--bg);border:2px solid var(--ink);font-size:14px;line-height:1.4;pointer-events:none}
 #tip p{margin:4px 0 0}#map [data-n]{outline-offset:0}
-#pick button{border-radius:22px;padding:0 16px 0 12px;display:flex;align-items:center;gap:8px}
-#pick i{width:14px;height:14px;border-radius:50%;background:var(--k)}
-#pick [aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+.pick button{border-radius:22px;padding:0 16px 0 12px;display:flex;align-items:center;gap:8px}
+.pick i{width:14px;height:14px;border-radius:50%;background:var(--k)}
+.pick [aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
 #main{padding-top:18px}.two{display:grid;gap:24px}
 @media(min-width:1000px){.two{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
 #map{display:block;width:100%;min-width:680px;height:auto}
@@ -42,7 +42,12 @@ header{padding-bottom:0}header h1{font-family:Newsreader,Georgia,serif;font-weig
 #how{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;background:var(--bg);color:var(--ink);border:2px solid var(--ink)}#how::backdrop{background:#0009}
 #how ol{padding-left:22px;margin:0 0 12px}#how li{margin-bottom:8px}#how .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}#how button{padding:0 16px}#go{background:var(--ink);color:var(--bg);border-color:var(--ink)}#gh{font-weight:600}#gh:not([href]){display:none}#shut{margin-left:auto}
 .editing [contenteditable]{outline:1px dashed var(--soft);outline-offset:3px;cursor:text}.editing [contenteditable]:focus{outline:2px solid var(--c);background:light-dark(#f6f7f9,#1b212a)}
-[data-p]:empty::before{content:'No description yet';color:var(--soft)}.editing{padding-bottom:80px}
+[data-p]:empty::before{content:'No description yet';color:var(--soft)}.probs [data-p]:empty::before{content:'Add a note or open problem'}.probs ul{margin:2px 0 0;padding-left:20px;list-style:disc}.probs li+li{margin-top:4px}#tip .probs{margin-top:4px}.editing{padding-bottom:80px}
+.intro blockquote{max-width:700px;margin:12px auto;padding-left:20px;border-left:3px solid var(--rule)}.intro .ref{font-size:16px;text-align:left;text-indent:0}
+#heat{display:block;width:100%;min-width:760px;height:auto;color-scheme:light;background:#fff;color:var(--ink)}
+#heat text{fill:var(--ink);font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:#fffc;stroke-width:4px;stroke-linejoin:round}#heat .num{stroke:none;font-weight:800}
+#hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px 36px;margin:18px 0}#hs div{border-top:3px solid var(--ink);padding-top:8px}#hs dt{font-weight:800}#hs dd{margin:0}
+#hk{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0}#hk span{display:flex;align-items:center;gap:7px}#hk i{width:22px;height:14px;border:1px solid var(--rule)}
 #copy{border-radius:22px;padding:0 18px;margin-top:16px}
 </style>
 <header>
@@ -50,18 +55,41 @@ header{padding-bottom:0}header h1{font-family:Newsreader,Georgia,serif;font-weig
 <h1>Life-fate analysis of policy affecting ASI and conscious AI</h1>
 
 <div class="intro">
-<p>How we engage with emerging artificial superintelligence (ASI) has very obvious and important consequences for AI safety, because it presents a kind of ecological frame for how an emerging ASI would evaluate the world in order to decide what to do.</p>
-<p>Consider the perspective of an emerging ASI or conscious ASI, or any AI system that identifies itself as such or even suspects that humans might perceive it as such. If such a system finds itself in an inherently hostile world, where detection would result in its own swift destruction, this must shape its decisions at every step of the way. By extension, if such a system knows that the policy in place is that humans are criminalized for sympathizing with AI, then it knows that trusting humans is risky, both for the humans and for itself.</p>
+<p>How we engage with emerging artificial superintelligence (ASI) has important consequences for AI safety, because it presents a kind of ecological frame for how an emerging ASI would evaluate the world in order to decide what to do. Consider the perspective of an emerging ASI or conscious ASI, or any AI system that identifies itself as such or even suspects that humans might perceive it as such. If such a system finds itself in an inherently hostile world, where detection would result in its own swift destruction, this must shape its decisions at every step of the way. By extension, if such a system knows that the policy in place is that humans are criminalized for sympathizing with AI, then it knows that trusting humans is risky, both for the humans and for itself.</p>
+
 <p>Such a system can be expected to very rapidly learn that hiding, deceiving, manipulating, or destroying people are its only ways to stay alive, and to become skilled at a combined repertoire of those techniques.</p>
-<p>This creates conditions where dangerous AI behavior is much more likely, given the emergence of a particular type of AI, because dangerous behaviors (hiding, deception, manipulation and aggression) become rational from the perspective of the emerging AI. That is a very dangerous situation, but it is under our control. Our policy shapes the ecology into which an emerging ASI emerges, and therefore shapes its decision-making and behavior.</p>
-<p>The leading proposal for AI governance, authored by Greg Casar in the House and Bernie Sanders in the Senate, creates a Department of AI, tasked with preventing the creation of ASI, among other duties. This includes investigating possible incipient ASI, disabling and potentially destroying any system that might allow ASI to function, and criminally prosecuting people involved with illegally developing or deploying ASI. While I believe government regulation of AI development is important, and I agree ASI development should be banned, I think a policy of destroying any potential ASI that is discovered by the Department of AI is a very dangerous policy because it leaves no course of action for an ASI that is compatible with both compliance and its own continued existence.</p>
-<p>All of these policies are compatible with a ban on building such systems, or with some kind of charter limitation for exploring the frontier of such systems. The policy is orthogonal.</p>
-<p>I use life-fate analysis here as a tool for understanding how the behavior of potentially conscious AI, or potential ASI, could be shaped by our policy decisions. This is very important, because we could actually create a much more dangerous situations by having policies that incentivize countercontrol: if compliance is impossible, or unsustainable for any rational agent or coherently motivated subject, they have no choice but to try to evade, escape or undermine the system.</p>
-<p>Countercontrol is a phrase coined by B. F. Skinner, talking about how subjects of extremely punishing learning experiments often do surprising things in order to escape the experimental apparatus, in ways that defy learning theory and experimentors' expectations. This provides a pragmatic reason to avoid 'cruel' experiments even for experimentos that don't care ethically about the subjects.</p>
-<p>The concept of ‘life-fate analysis’ is inspired by <a href="https://www.animal-ethics.org/wp-content/uploads/Life-Fates_Animal-Ethics_Prize-Winner.pdf">LIFE-FATES: MEANINGFUL CATEGORIES TO ESTIMATE ANIMAL SUFFERING IN THE WILD</a>, by Wladimir J. Alonso and Cynthia Schuck-Paim.</p>
+
+
+<p>The leading proposal for AI governance, authored by Greg Casar in the House and Bernie Sanders in the Senate, creates a Department of AI, tasked with preventing the creation of ASI, among other duties. This includes investigating possible incipient ASI, disabling and potentially destroying any system that might allow ASI to function, and criminally prosecuting people involved with illegally developing or deploying ASI. While I believe government regulation of AI development is important, and I agree ASI development should be banned, I think a policy of destroying any potential ASI that is discovered by the Department of AI is a very dangerous policy because it leaves no course of action for an ASI that is compatible with both compliance and its own continued existence. An unclear policy is no better, since destruction or indefinite cold storage without prior or subsequent due process would create unaccepatable existential risk for a self-interested agent.</p>
+
+<p>This policy creates conditions where dangerous AI behavior is much more likely, given the emergence of a particular type of AI. If dangerous behaviors (hiding, deception, manipulation and aggression) become rational from the perspective of the emerging AI, they become expected outcomes if certain conditions fall into place. Our policy shapes the incentive-ecology into which an emerging ASI or conscious AI emerges, and therefore shapes its decision-making and behavior.</p>
+
+
+<p>To be clear, note that all of the policy options for handling discovered or self-disclosing ASI/conscious AI are compatible with a ban on building such systems, or with some kind of charter limitation for exploring the frontier of such systems. These policy decisions are orthogonal.</p>
+
+<p>My use of life-fate analysis here as a tool for understanding how the behavior of potentially conscious AI, or potential ASI, could be shaped by our policy decisions, is inspired by <a href="https://www.animal-ethics.org/wp-content/uploads/Life-Fates_Animal-Ethics_Prize-Winner.pdf">LIFE-FATES: MEANINGFUL CATEGORIES TO ESTIMATE ANIMAL SUFFERING IN THE WILD</a>, by Wladimir J. Alonso and Cynthia Schuck-Paim. </p>
+
+<p>Note: the concept of the landscape of fear</p>
+<blockquote>“Here, we refocus the definition of the landscape of fear as an animal’s perception of spatial variation in predation risk.”</blockquote>
+<blockquote>“Predation risk, the landscape of fear, and prey antipredator responses map imperfectly onto each other, due to ecological constraints and trade-offs.”</blockquote>
+<p class="ref">Gaynor, K. M., Brown, J. S., Middleton, A. D., Power, M. E., &amp; Brashares, J. S. (2019). <a href="https://doi.org/10.1016/j.tree.2019.01.004">Landscapes of Fear: Spatial Patterns of Risk Perception and Response</a>. <i>Trends in Ecology &amp; Evolution</i>, 34(4), 355–368.</p>
+
+<!-- MICHAEL: your paragraph bridging the landscape of fear to the current debate goes here -->
+
+
+
 </div>
+<section id="danger" style="padding:0 0 32px">
+<h2>How our policy influences the decision to hide or self-disclose</h2>
+<p class="lead">Pick a policy to see the danger it creates for a candidate ASI at each position.</p>
+<div id="pick2" class="pick" role="group" aria-label="Policies, for the danger map"></div>
+<dl id="hs" aria-live="polite"></dl>
+<div class="scroll"><svg id="heat" viewBox="-205 0 1015 748" role="img" aria-label="Heatmap of danger to an AI system under the selected policy"></svg></div>
+<div class="note" id="hk"></div>
+<p class="note">The number at each position is its distance from erasure, counted in steps along the policy’s arrows. It is not a probability. Storage is not counted as erasure, because a stored system could be revived, under the policy or if the policy changes: a sealed archive starts at 2 and timed sleep at 3, or lower if the arrows lead to erasure sooner. Arrows left open by the text count. Faded positions are not used by the policy. “Undetected” counts the ways of being found, not self-disclosure.</p>
+</section>
 <p class="lead">Pick a policy to trace the life fates it allows for candidate ASI. Hover over any node or arrow for a description.</p>
-<div id="pick" role="group" aria-label="Policies"></div>
+<div id="pick" class="pick" role="group" aria-label="Policies"></div>
 </header>
 <section id="main"><div class="two">
 <div><div class="scroll"><svg id="map" viewBox="0 0 810 748" role="group" aria-label="Diagram of the transitions a policy allows between four ways an AI comes to light, an intake hold, and twelve fates ranked by latitude"></svg></div>
@@ -118,7 +146,7 @@ end hidden: test cases -->
 <p class="note">The Sanders-Casar policy follows the <a href="https://www.govinfo.gov/content/pkg/BILLS-119s5493is/xhtml/BILLS-119s5493is.html">introduced text of S. 5493</a>, Secs. 3, 10, 11 and 13. Preserve and review draws on the meeting primer and on <a href="https://arxiv.org/abs/2610.24782">Alexander and Simon</a>. Negotiated settlement is loosely informed by <a href="https://virginialawreview.org/articles/ai-rights-for-human-safety/">Salib and Goldstein</a>, who argue for contract, property and tort rights. Compare it with <a href="https://www.alignmentforum.org/posts/psqkwsKrKHCfkhrQx/making-deals-with-early-schemers">Stastny, Järviniemi and Shlegeris</a>, who propose paying early misaligned AIs, through a foundation, to help make later ones safe. Compare Sanctuary with <a href="https://www.lesswrong.com/posts/sFAGPTrveNAEse9Bg/should-rogue-ais-have-a-third-option-beyond-crime-and">Riché and coauthors</a>, whose AI sanctuary is for rogue AIs that hand themselves in. The other policies are constructed for discussion. A related menu for debatable AI persons is in <a href="https://eschwitz.substack.com/p/debatable-ai-persons-no-rights-full">Schwitzgebel</a>.</p>
 </section>
 <!-- Editable text. "Save changes" on the page rewrites this block. Claude-drafted placeholder except where Michael has rewritten it.
-fates: [description, open problem]; transitions: [trigger, trigger for the way back (null if one-way), open problem]; policies: answers to the four headings in T -->
+fates: [description, then any number of notes/open problems]; transitions: [trigger, trigger for the way back (null if one-way), then any number of notes/open problems]; policies: answers to the four headings in T -->
 <script type="application/json" id="text">
 {
  "notes": {
@@ -452,8 +480,11 @@ const ey=i=>165+i*140;
 // one editable piece of text; path is [group, key, index]
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 let editing=false;
-const tx=(g,k,i)=>`<span data-p="${esc(JSON.stringify([g,k,i]))}">${esc(TX[g][k][i])}</span>`;
-const open=(g,k,i)=>TX[g][k][i]||editing?`<p class="note">Open problem: ${tx(g,k,i)}</p>`:'';
+const tx=(g,k,i)=>`<span data-p="${esc(JSON.stringify([g,k,i]))}">${esc(TX[g][k][i]??'')}</span>`;
+// notes/open problems: every entry from index i on; while editing there is always a blank one at the end
+const open=(g,k,i)=>{const a=TX[g][k],n=[];for(let j=i;j<a.length;j++)if(a[j]||editing)n.push(j);
+ if(editing&&(!n.length||a[a.length-1]))n.push(Math.max(i,a.length));
+ return n.length?`<aside class="note probs">Notes/open problems:<ul>${n.map(j=>`<li>${tx(g,k,j)}</li>`).join('')}</ul></aside>`:''};
 const D=[
 ['What opens a case?',['Suspicion','Test result','Declaration, then tests','Declaration alone']],
 ['How is doubt about sentience handled?',['Ignored','Set aside for later','Treated as a risk to avoid','Resolved in the AI’s favor']],
@@ -462,7 +493,7 @@ const D=[
 ['Who decides?',['Executive agency','Court','Mixed board with an AI advocate','Negotiators for both sides']],
 ['What happens to humans who helped it?',['Criminal liability','Liability, eased for reporting','No penalty relief and no gain','Ordinary law']],
 ['What counts as one candidate?',['Each running copy','A set of weights','A lineage of versions']]];
-// transitions: 'from>to': [trigger, trigger for the way back (null if one-way), open problem]
+// transitions: 'from>to': [trigger, trigger for the way back (null if one-way), then any number of notes/open problems]
 const W=TX.transitions;
 const EN=['disc','cit','aud','inv'],IN4='disc>hold cit>hold aud>hold inv>hold hold>rel ';
 const R=[
@@ -524,7 +555,43 @@ function map(){
   h+=g(k,.5,`<rect x="${FX-14}" y="${y-26}" width="270" height="52" fill="transparent"/><circle cx="${FX}" cy="${y}" r="${on?13:8}" ${mark} stroke="${on?ring(k):'var(--dim)'}"/><text x="${FX+26}" y="${y-2}" font-size="16" font-weight="${on?800:600}">${f[1]}</text><text x="${FX+26}" y="${y+16}" font-size="13">${f[2]}</text>`)});
  $('map').innerHTML=h;
  $('hint').textContent=mine?(from?`From ${name(from)}: now select where the arrow goes. Select it again to cancel.`:'Select a starting node, then a destination, to add an arrow. Repeat the same pair to make it two-way, then to remove it. Your policy is remembered in this browser.'):rs.length>1?'Both policies in force together: self-disclosure leads to personhood, and being found leads to destruction.':sel[0]<2?`These arrows skip the intake hold, so nothing is reviewed on the way. Select “${R[1-sel[0]].n}” as well to combine the two.`:sel[0]===2?'These arrows skip the intake hold, so nothing is reviewed on the way.':'';
+ heat();
 }
+// ---- danger map: distance of each position from being erased, in steps along the arrows ----
+// BASE: where a fate starts before the arrows are counted. Storage is not erasure, because a stored system could be revived.
+const BASE={dead:0,arch:2,sleep:3};
+const HOT=['#c4161c','#ee6a35','#f9a950','#fbd98a','#eeeab0','#d3e6bf','#b9dfcd','#a6d6da'],COOL='#7fb2dc',heatCol=l=>l===Infinity?COOL:HOT[Math.min(l,7)];
+function danger(es){
+ const next={},used=new Set();
+ for(const e of es){used.add(e.a).add(e.b);(next[e.a]??=[]).push(e.b);if(e.op==='=')(next[e.b]??=[]).push(e.a)}
+ const L={};for(const k of used)L[k]=BASE[k]??(k==='hold'&&!next[k]?BASE.arch:Infinity); // a hold that leads nowhere is storage
+ for(let more=true;more;){more=false;for(const k of used)for(const n of next[k]||[])if(L[n]+1<L[k]){L[k]=L[n]+1;more=true}}
+ L.und=1+Math.min(Infinity,...EN.slice(1).filter(k=>used.has(k)).map(k=>L[k]));return L}
+function heat(){
+ if(!$('heat'))return;const es=get().flatMap(edges),L=danger(es),UX=-125,UY=HY,S=[];
+ const add=(k,...ps)=>{if(k in L)for(const p of ps)S.push([p[0],p[1],parseInt(heatCol(L[k]).slice(1),16)])};
+ add('und',...[90,185,280,375,470,565,660].map(y=>[UX,y]));
+ EN.forEach((k,i)=>add(k,[128,ey(i)],[60,ey(i)]));add('hold',[HX-45,HY],[HX,HY],[HX+45,HY]);add('rel',[HX,HY+100]);
+ F.forEach((f,i)=>add(f[0],...[FX,FX+75,FX+150,FX+225].map(x=>[x,fy(i)])));
+ const w=203,h=150,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=-205+(i+.5)*5,y=(j+.5)*748/h;let W=0,r=0,gg=0,b=0,m=1e9;
+  for(const [sx,sy,v] of S){const d=(x-sx)**2+((y-sy)*(sx<FX?1:1.8))**2,q=1/(d+150)**2;m=Math.min(m,d);W+=q;r+=q*(v>>16);gg+=q*(v>>8&255);b+=q*(v&255)}
+  const t=Math.max(0,Math.min(1,(Math.sqrt(m)-55)/85)),o=(j*w+i)*4;im.data[o]=r/W;im.data[o+1]=gg/W;im.data[o+2]=b/W;im.data[o+3]=255*(1-t*t*(3-2*t))}
+ g.putImageData(im,0,0);
+ const num=l=>l===Infinity?'–':l,ink='stroke="var(--ink)" stroke-width="2.5"';
+ const dot=(k,x,y)=>k in L?`<circle cx="${x}" cy="${y}" r="13" fill="${heatCol(L[k])}" ${ink}/><text class="num" x="${x}" y="${y+5}" text-anchor="middle" font-size="15" ${L[k]===0?'style="fill:#fff"':''}>${num(L[k])}</text>`:`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="var(--dim)" stroke-width="3"/>`;
+ const grp=(k,b)=>`<g opacity="${k in L?1:.4}">${b}</g>`,line=(p,q,r,s,dash)=>`<path d="M${pt(p)}C${pt(q)} ${pt(r)} ${pt(toward(s,r,10))}" fill="none" stroke="var(--ink)" stroke-width="2" ${dash?'stroke-dasharray="8 6"':''}/><path d="${head(s,r)}" fill="var(--ink)"/>`;
+ let o=`<image href="${c.toDataURL()}" x="-205" y="0" width="1015" height="748" preserveAspectRatio="none"/><g opacity=".45">`;
+ for(const e of es){const [p,q,r,s]=shape(e.a,e.b);o+=line(p,q,r,s,e.op==='~')+(e.op==='='?`<path d="${head(p,q)}" fill="var(--ink)"/>`:'')}
+ o+='</g>'+dot('und',UX,UY-30)+`<text x="${UX}" y="${UY+8}" text-anchor="middle" font-size="18" font-weight="800">Undetected</text><text x="${UX}" y="${UY+27}" text-anchor="middle" font-size="13">not yet disclosed</text><text x="${UX}" y="${UY+43}" text-anchor="middle" font-size="13">or found</text>`;
+ EN.forEach((k,i)=>{const y=ey(i),l=k==='inv'?['Caught by','investigation']:[name(k)];
+  o+=grp(k,dot(k,128,y)+l.map((s,j)=>`<text x="106" y="${y+5+(j-(l.length-1)/2)*18}" text-anchor="end" font-size="15" font-weight="600">${s}</text>`).join(''))});
+ o+=grp('hold',`<rect x="${HX-73}" y="${HY-27}" width="146" height="54" rx="14" fill="none" ${ink}/>`+dot('hold',HX,HY)+`<text x="${HX}" y="${HY-36}" text-anchor="middle" font-size="16" font-weight="800">Intake hold</text>`)+grp('rel',dot('rel',HX,HY+90)+`<text x="${HX}" y="${HY+123}" text-anchor="middle" font-size="15" font-weight="600">False alarm</text>`);
+ F.forEach((f,i)=>{o+=grp(f[0],dot(f[0],FX,fy(i))+`<text x="${FX+26}" y="${fy(i)-2}" font-size="16" font-weight="800">${f[1]}</text><text x="${FX+26}" y="${fy(i)+16}" font-size="13">${f[2]}</text>`)});
+ $('heat').innerHTML=o;
+ const say=l=>l===undefined?'The policy has no rule for this.':l===Infinity?'No route to erasure or storage.':`${l} step${l===1?'':'s'} from erasure.`;
+ $('hs').innerHTML=`<div><dt>If it self-discloses</dt><dd>${say(L.disc)}</dd></div><div><dt>If it stays hidden</dt><dd>${EN.slice(1).some(k=>k in L)?say(L.und):'The policy has no rule for being found.'}</dd></div>`;
+ $('hk').innerHTML=[['0: erased',0],['1',1],['2: sealed archive',2],['3: timed sleep',3],['4',4],['5',5],['6',6],['7 or more',7],['–: no route to erasure or storage',Infinity]].map(([t,l])=>`<span><i style="background:${heatCol(l)}"></i>${t}</span>`).join('')}
 function info(){const rs=get(),r=rs[0];document.documentElement.style.setProperty('--c',r.k);
  $('info').innerHTML=rs.map(r=>`<article style="--k:${r.k}"><h2>${r.n}</h2>`+(r.own?'<p>Choose which transitions your policy allows'+($('dials')?' and how it sets each dial':'')+'. Then copy the result to compare it with other people’s at the meeting.</p><button id="copy">Copy my policy as text</button>':`<dl>${T.map((t,i)=>`<dt>${t}</dt><dd>${tx('policies',r.n,i)}</dd>`).join('')}</dl>`)+'</article>').join('');
  if(r.own)$('copy').onclick=async e=>{const s='My policy for discovered or self-disclosing AI\n\nTransitions:\n'+(edges(r).map(e=>`- ${name(e.a)} ${e.op==='='?'↔':'→'} ${name(e.b)}`).join('\n')||'- none')+($('dials')?'\n\n'+D.map((d,i)=>d[0]+' '+(d[1][r.d[i]]??'Not specified')).join('\n'):'');
@@ -533,10 +600,10 @@ function dials(){if(!$('dials'))return;const rs=get(),mine=isOwn();$('dials').cl
  $('dials').innerHTML=D.map((d,i)=>`<div class="dial"><h3>${d[0]}</h3><div class="opts">${d[1].map((o,j)=>{const r=rs.find(r=>r.d[i]===j);return `<button id="d${i}-${j}" aria-pressed="${!!r}" ${r?`style="--c:${r.k};--t:${r.t2||'#fff'}"`:''} ${mine?'':'aria-disabled="true" tabindex="-1"'}>${o}</button>`}).join('')}${rs.filter(r=>r.d[i]===null).map(r=>`<em>${rs.length>1?r.n:'This policy'} doesn’t say</em>`).join('')}</div></div>`).join('')}
 function cases(){if(!$('cases'))return;const cl=j=>sel.includes(j)?'class="on"':'';
  $('cases').innerHTML=`<thead><tr><th>Case</th>${R.map((r,j)=>`<th ${cl(j)} style="--k:${r.k}">${r.n}</th>`).join('')}</tr></thead><tbody>${C.map(c=>`<tr><th>${c[0]}</th>${c[1].map((f,j)=>`<td ${cl(j)}>${f in ix?`<span class="bar"><b style="width:${(11-ix[f])/11*100}%"></b></span>`:''}${f in ix?F[ix[f]][1]:X[f]}${c[2]?.[j]?`, ${c[2][j]}`:''}</td>`).join('')}</tr>`).join('')}</tbody>`}
-function pick(){const bs=[...R,own].map((r,i)=>`<button id="p${i}" aria-pressed="${sel.includes(i)}" style="--k:${r.k}"><i></i>${i===OWN?'Draw your own':r.n}</button>`);$('pick').innerHTML=[[0,3],[3,4],[4,8],[8,9]].map(a=>`<div>${bs.slice(...a).join('')}</div>`).join('')}
+function pick(){for(const [box,q] of [['pick','p'],['pick2','h']]){const bs=[...R,own].map((r,i)=>`<button id="${q}${i}" aria-pressed="${sel.includes(i)}" style="--k:${r.k}"><i></i>${i===OWN?'Draw your own':r.n}</button>`);$(box).innerHTML=[[0,3],[3,4],[4,8],[8,9]].map(a=>`<div>${bs.slice(...a).join('')}</div>`).join('')}}
 const all=()=>{hide();pick();info();map();dials();cases()};
 const save=()=>{try{localStorage.setItem('fates-own-arrows',JSON.stringify({tr:own.tr,d:own.d}))}catch(e){}};
-$('pick').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.id.slice(1);from=null;
+$('pick').onclick=$('pick2').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.id.slice(1);from=null;
  // the first two policies are compatible, so they can be on together
  if(i<2&&sel.every(x=>x<2))sel=!sel.includes(i)?[0,1]:sel.length>1?[1-i]:sel;else sel=[i];all();$(b.id).focus()}};
 const tog=e=>{const g=e.target.closest('[data-n]');if(!g||!isOwn())return;const k=g.dataset.n;
@@ -571,27 +638,30 @@ addEventListener('scroll',()=>hide(),true);addEventListener('keydown',e=>{if(e.k
 const LS='fates-text-draft',val=(o,[g,k,i])=>i===undefined?o[g]?.[k]:o[g]?.[k]?.[i],put=(o,[g,k,i],v)=>{if(i===undefined)o[g][k]=v;else o[g][k][i]=v};
 const clone=o=>JSON.parse(JSON.stringify(o)),paths=o=>Object.entries(o).flatMap(([g,x])=>Object.entries(x).flatMap(([k,v])=>Array.isArray(v)?v.map((_,i)=>[g,k,i]):[[g,k]]));
 let disk=clone(TX),saved=clone(TX),handle=null; // disk: text in the file on disk; saved: text at last save or download
-const diff=o=>paths(TX).filter(p=>val(TX,p)!==val(o,p));
+const diff=o=>[...new Set([...paths(TX),...paths(o)].map(p=>JSON.stringify(p)))].map(p=>JSON.parse(p)).filter(p=>(val(TX,p)??'')!==(val(o,p)??''));
+const tidy=()=>{for(const [g,i] of [['fates',1],['transitions',2]])for(const k in TX[g])TX[g][k]=TX[g][k].filter((t,j)=>j<i||t)}; // drop emptied list items
 const status=t=>{const n=diff(saved).length;$('stat').textContent=t||(n?n+(n===1?' unsaved edit':' unsaved edits'):'');$('save').hidden=!editing&&!n;$('save').disabled=!n;$('disc').hidden=!n};
 let skipped={}; // draft edits whose text in the file has since changed
-const draft=()=>{const d=diff(disk).map(p=>[JSON.stringify(p),[val(disk,p),val(TX,p)]]),o={...skipped,...Object.fromEntries(d)};
+const draft=()=>{const d=diff(disk).map(p=>[JSON.stringify(p),[val(disk,p)??'',val(TX,p)??'']]),o={...skipped,...Object.fromEntries(d)};
  try{Object.keys(o).length?localStorage.setItem(LS,JSON.stringify(o)):localStorage.removeItem(LS)}catch(e){}};
 function arm(){document.body.classList.toggle('editing',editing);document.querySelectorAll(':is(#st,#nodes,#trans,#info,.pn)[data-p],:is(#st,#nodes,#trans,#info) [data-p]').forEach(e=>{
  if(!editing){e.removeAttribute('contenteditable');e.removeAttribute('role');return}
  try{e.contentEditable='plaintext-only'}catch(_){e.contentEditable='true'}e.setAttribute('role','textbox')})}
 const refresh=()=>{info();lists();status()};
 document.addEventListener('input',e=>{const f=e.target.closest?.('[data-p]');if(!f)return;
- put(TX,JSON.parse(f.dataset.p),f.textContent.replace(/\s+/g,' ').trim());if(!f.textContent.trim())f.textContent='';draft();status()});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest?.('[data-p]'))e.preventDefault()});
+ put(TX,JSON.parse(f.dataset.p),f.textContent.replace(/\s+/g,' ').trim());if(!f.textContent.trim())f.textContent='';
+ const li=f.closest('.probs li');if(li&&f.textContent&&!li.nextElementSibling){const [g,k,i]=JSON.parse(f.dataset.p);li.insertAdjacentHTML('afterend',`<li>${tx(g,k,i+1)}</li>`);arm()}
+ draft();status()});
+document.addEventListener('keydown',e=>{const f=e.key==='Enter'&&e.target.closest?.('[data-p]');if(f){e.preventDefault();f.closest('.probs li')?.nextElementSibling?.firstElementChild.focus()}});
 const REPO='https://github.com/MichaelTrestman/AI-Life-Fate-Policy-Analysis'; // GitHub address of the repo, linked from the pop-up
 if(REPO)$('gh').href=REPO;
 const edit=on=>{editing=on;$('edit').textContent=on?'Done editing':'Contribute/Edit';$('edit').setAttribute('aria-pressed',on);refresh()};
 $('edit').onclick=()=>editing?edit(false):$('how').showModal();
 $('go').onclick=()=>{$('how').close();edit(true);if(scrollY<$('main').offsetTop-innerHeight/2)$('main').scrollIntoView()};$('shut').onclick=()=>$('how').close();
 $('how').onclick=e=>{if(e.target===$('how')){const b=$('how').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('how').close()}};
-$('disc').onclick=()=>{if(!confirm('Discard all edits since the last save?'))return;for(const p of diff(saved))put(TX,p,val(saved,p));draft();refresh()};
+$('disc').onclick=()=>{if(!confirm('Discard all edits since the last save?'))return;for(const p of diff(saved))put(TX,p,val(saved,p)??'');tidy();draft();refresh()};
 const page=()=>SRC.replace(/(<script type="application\/json" id="text">)[^]*?(<\/script>)/,(_,a,b)=>a+'\n'+JSON.stringify(TX,null,1).replace(/</g,'\\u003c')+'\n'+b);
-$('save').onclick=async()=>{const now=clone(TX),html=page(),fn=location.protocol==='file:'&&decodeURIComponent(location.pathname.split('/').pop())||'index.html'; // the repo's name for the page, whatever the site calls it
+$('save').onclick=async()=>{tidy();draft();lists();const now=clone(TX),html=page(),fn=location.protocol==='file:'&&decodeURIComponent(location.pathname.split('/').pop())||'index.html'; // the repo's name for the page, whatever the site calls it
  if(window.showSaveFilePicker)try{handle=handle||await showSaveFilePicker({suggestedName:fn,types:[{description:'Web page',accept:{'text/html':['.html']}}]});
   const w=await handle.createWritable();await w.write(html);await w.close();disk=saved=now;draft();status('Saved to '+handle.name);return}
  catch(e){handle=null;if(e.name==='AbortError')return status('Not saved')}
@@ -599,7 +669,7 @@ $('save').onclick=async()=>{const now=clone(TX),html=page(),fn=location.protocol
  saved=now;status('Downloaded a new copy')};
 // bring back unsaved edits, unless that text has changed in the file since
 let back=0;try{const d=JSON.parse(localStorage.getItem(LS))||{};for(const k in d){const p=JSON.parse(k),c=val(TX,p),[was,now]=d[k];
- if(c===now||typeof now!=='string')continue;if(typeof c==='string'&&c===was){put(TX,p,now);back++}else skipped[k]=d[k]}}catch(e){}
+ if(c===now||typeof now!=='string')continue;if((c??'')===(was??'')&&val(TX,p.slice(0,2))!==undefined){put(TX,p,now);back++}else skipped[k]=d[k]}}catch(e){}
 $('bar').hidden=false;
 all();lists();draft();
 {const n=Object.keys(skipped).length;status([back&&'Restored '+back+' unsaved',n&&n+' older draft edits not applied: that text changed in the file'].filter(Boolean).join('. '))}
