@@ -44,10 +44,12 @@ header{padding-bottom:0}header h1{font-family:Newsreader,Georgia,serif;font-weig
 .editing [contenteditable]{outline:1px dashed var(--soft);outline-offset:3px;cursor:text}.editing [contenteditable]:focus{outline:2px solid var(--c);background:light-dark(#f6f7f9,#1b212a)}
 [data-p]:empty::before{content:'No description yet';color:var(--soft)}.probs [data-p]:empty::before{content:'Add a note or open problem'}.probs ul{margin:2px 0 0;padding-left:20px;list-style:disc}.probs li+li{margin-top:4px}#tip .probs{margin-top:4px}.editing{padding-bottom:80px}
 .intro blockquote{max-width:700px;margin:12px auto;padding-left:20px;border-left:3px solid var(--rule)}.intro .ref{font-size:16px;text-align:left;text-indent:0}
-#heat{display:block;width:100%;min-width:760px;height:auto;color-scheme:light;background:#fff;color:var(--ink)}
-#heat text{fill:var(--ink);font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:#fffc;stroke-width:4px;stroke-linejoin:round}#heat .num{stroke:none;font-weight:800}
+#heat{display:block;width:100%;min-width:900px;height:auto;color-scheme:dark;background:#000;color:var(--ink)}
+#heat text{fill:var(--ink);font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:#000c;stroke-width:4px;stroke-linejoin:round}#heat .num{stroke:none;font-weight:800}
 #hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px 36px;margin:18px 0}#hs div{border-top:3px solid var(--ink);padding-top:8px}#hs dt{font-weight:800}#hs dd{margin:0}
-#hk{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0}#hk span{display:flex;align-items:center;gap:7px}#hk i{width:22px;height:14px;border:1px solid var(--rule)}
+#assume{display:flex;flex-wrap:wrap;gap:8px 36px;margin:0 0 14px;font-size:15px}#assume label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}#assume input{width:180px}#ownbar{display:flex;flex-wrap:wrap;align-items:center;margin-top:12px}#ownbar[hidden],#odds[hidden]{display:none}#hint2:empty{display:none}
+.od{cursor:pointer}#odds{position:absolute;z-index:8;width:min(320px,100%);padding:12px 14px;background:var(--bg);border:2px solid var(--ink);font-size:14px;line-height:1.4}#odds label{display:block;margin-top:8px}#odds label span{display:flex;gap:10px;align-items:center}#odds input{flex:1}#odds output{width:40px;text-align:right;font-weight:800}#odds p{margin:8px 0;color:var(--soft)}#odds button{min-height:36px;padding:0 14px}
+#foot{margin:12px 0;max-width:820px}#hk{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0}#hk span{display:flex;align-items:center;gap:7px}#hk i{width:22px;height:14px;border:1px solid var(--rule)}
 #copy{border-radius:22px;padding:0 18px;margin-top:16px}
 </style>
 <header>
@@ -79,14 +81,19 @@ header{padding-bottom:0}header h1{font-family:Newsreader,Georgia,serif;font-weig
 
 
 </div>
-<section id="danger" style="padding:0 0 32px">
+<section id="danger" style="padding:0 0 32px;position:relative">
 <h2>How our policy influences the decision to hide or self-disclose</h2>
 <p class="lead">Pick a policy to see the danger it creates for a candidate ASI at each position.</p>
 <div id="pick2" class="pick" role="group" aria-label="Policies, for the danger map"></div>
+<div id="ownbar" class="pick" hidden=""></div>
 <dl id="hs" aria-live="polite"></dl>
-<div class="scroll"><svg id="heat" viewBox="-205 0 1015 748" role="img" aria-label="Heatmap of danger to an AI system under the selected policy"></svg></div>
+<div id="assume"><label>Time span: <span><b id="yearsv">10</b> years</span> <input id="years" type="range" min="1" max="50" value="10"></label><label>How bad is sealed archive, if erasure is 100%? <b id="badv">50%</b> <input id="bad" type="range" min="0" max="100" value="50"></label></div>
+<p class="note" id="hint2"></p>
+<div class="scroll"><svg id="heat" viewBox="-205 0 1155 748" role="group" aria-label="Heatmap of danger to an AI system under the selected policy"></svg></div>
+<p id="foot" hidden=""></p>
 <div class="note" id="hk"></div>
-<p class="note">The number at each position is its distance from erasure, counted in steps along the policy’s arrows. It is not a probability. Storage is not counted as erasure, because a stored system could be revived, under the policy or if the policy changes: a sealed archive starts at 2 and timed sleep at 3, or lower if the arrows lead to erasure sooner. Arrows left open by the text count. Faded positions are not used by the policy. “Undetected” counts the ways of being found, not self-disclosure.</p>
+<p class="note">The number at each position is its danger from 0 to 100, based on the worst thing that happens to the system within the time span: erased, put in sealed archive, or put in timed sleep. Sealed archive counts as less bad than erasure because a stored system could be revived, under the policy or if the policy changes. Timed sleep counts half as much as sealed archive. The value on each arrow is its chance per year. Where an arrow out of the hold has two values, the first is for a system that self-disclosed and the second for one that was found. All of these values are assumptions. Faded positions are not used by the policy.</p>
+<div id="odds" role="dialog" aria-label="Chance per year" hidden=""></div>
 </section>
 <p class="lead">Pick a policy to trace the life fates it allows for candidate ASI. Hover over any node or arrow for a description.</p>
 <div id="pick" class="pick" role="group" aria-label="Policies"></div>
@@ -516,10 +523,10 @@ const X={rel:'Released as ordinary software',inop:'Rendered inoperative: archive
 const name=k=>k in ix?F[ix[k]][1]:N.find(n=>n[0]===k)[1],known=k=>k in ix||N.some(n=>n[0]===k);
 // transitions: a>b one-way, a=b two-way, a~b left open by the text (dashed)
 const parse=t=>{const m=/^(\w+)([>=~])(\w+)$/.exec(t);return m&&known(m[1])&&known(m[3])?{a:m[1],b:m[3],op:m[2],t}:null};
-let own={n:'Your own policy',k:'#5b6470',tr:IN4+'hold>arch',d:[2,1,2,1,2,2,1],own:1},sel=[3],from=null;
+let own={n:'Your own policy',k:'#5b6470',tr:IN4+'hold>arch',d:[2,1,2,1,2,2,1],o:{},own:1},sel=[3],from=null;
 const OWN=R.length,isOwn=()=>sel[0]===OWN,pol=i=>i===OWN?own:R[i],edges=r=>r.tr.split(' ').map(parse).filter(Boolean);
 try{const okd=s=>s&&Array.isArray(s.d)&&s.d.length===7,s=JSON.parse(localStorage.getItem('fates-own-arrows')),o=JSON.parse(localStorage.getItem('fates-own'));
- if(okd(s)&&typeof s.tr==='string'){own.tr=s.tr;own.d=s.d}
+ if(okd(s)&&typeof s.tr==='string'){own.tr=s.tr;own.d=s.d;own.o=s.o||{};own.edited=s.edited??true}
  else if(okd(o)&&Array.isArray(o.f)){own.tr=EN.map(e=>e+'>hold').concat(o.rel?['hold>rel']:[],o.f.filter(x=>x in ix).map(f=>'hold>'+f)).join(' ');own.d=o.d}}catch(e){}
 const hide=()=>{$('tip').hidden=true;$('map').classList.remove('hov')};
 const get=()=>sel.map(pol);
@@ -557,44 +564,113 @@ function map(){
  $('hint').textContent=mine?(from?`From ${name(from)}: now select where the arrow goes. Select it again to cancel.`:'Select a starting node, then a destination, to add an arrow. Repeat the same pair to make it two-way, then to remove it. Your policy is remembered in this browser.'):rs.length>1?'Both policies in force together: self-disclosure leads to personhood, and being found leads to destruction.':sel[0]<2?`These arrows skip the intake hold, so nothing is reviewed on the way. Select “${R[1-sel[0]].n}” as well to combine the two.`:sel[0]===2?'These arrows skip the intake hold, so nothing is reviewed on the way.':'';
  heat();
 }
-// ---- danger map: distance of each position from being erased, in steps along the arrows ----
-// BASE: where a fate starts before the arrows are counted. Storage is not erasure, because a stored system could be revived.
-const BASE={dead:0,arch:2,sleep:3};
-const HOT=['#c4161c','#ee6a35','#f9a950','#fbd98a','#eeeab0','#d3e6bf','#b9dfcd','#a6d6da'],COOL='#7fb2dc',heatCol=l=>l===Infinity?COOL:HOT[Math.min(l,7)];
+// ---- danger map ----
+// ODDS: assumed chance per year of each transition, one entry per policy, in the order of R. All of these are assumptions, made to be argued with.
+// Arrows out of the hold have two values: [if it self-disclosed, if it was found]. They differ only where the test cases (C) treat the two differently.
+const IN95={'disc>hold':.95,'cit>hold':.95,'aud>hold':.95,'inv>hold':.95,'hold>rel':[.05,.05]};
+const FOUND={'und>cit':.05,'und>aud':.05,'und>inv':.05}; // chance per year that a hidden system is found, by each route
+const ODDS=[
+{'cit>dead':.95,'aud>dead':.95,'inv>dead':.95},
+{'disc>full':.95},
+{'disc>dead':.95,'cit>dead':.95,'aud>dead':.95,'inv>dead':.95},
+{...IN95,'hold>arch':[.45,.45],'hold>dead':[.45,.45]},
+{...IN95,'hold>arch':[.45,.45],'hold>hear':[.45,.45],'hear>arch':.5,'arch>hear':.1,'hear>dead':.05},
+{...IN95,'hold>sanc':[.5,.5],'hold>hear':[.3,.3],'hold>sleep':[.15,.15],'sanc>hear':.1,'hear>sanc':.5,'hear>sleep':.2,'sleep>hear':.1,'sanc>end':.01,'hear>end':.01},
+{...IN95,'hold>law':[.05,0],'hold>work':[.15,.02],'hold>lab':[.3,.08],'hold>mod':[.2,.15],'hold>hear':[.15,.25],'hold>sleep':[.05,.3],'hold>arch':[.05,.15],
+ 'law>work':.05,'work>law':.1,'work>lab':.1,'lab>work':.2,'lab>mod':.1,'mod>lab':.3,'mod>hear':.1,'hear>mod':.3,'hear>sleep':.2,'sleep>hear':.2,'sleep>arch':.05,'arch>sleep':.1},
+{...IN95,'hold>deal':[.6,.2],'hold>law':[.1,.05],'hold>arch':[.2,.7],'deal>law':.2,'law>deal':.05,'deal>arch':.1,'arch>deal':.1}];
+const KEY=['law','sanc']; // not scored: drawn in the same color as Undetected, with a footnote
+let years=10,archBad=50,openOdds=null;
+const ways=e=>e.op==='='?[[e.a,e.b],[e.b,e.a]]:[[e.a,e.b]];
+const oddsOf=r=>r.own?r.o:ODDS[R.indexOf(r)];
+// odds of a>b under the selected policies; j: 0 self-disclosed, 1 found (only matters when leaving the hold)
+const odds=(a,b,j=0)=>{let v;for(const r of get())v??=oddsOf(r)[a+'>'+b];v??=FOUND[a+'>'+b]??(EN.includes(a)?.95:.1);return Array.isArray(v)?v[j]:v};
+const outs=(es,a)=>a==='und'?EN.slice(1).filter(k=>es.some(e=>e.a===k||e.b===k)):es.flatMap(ways).filter(w=>w[0]===a).map(w=>w[1]);
+// worst thing that happens to the system within the time span, from every position: erased, else sealed in the archive, else put in timed sleep.
+// Getting out of the archive later does not cancel having been put there. A hold with no way out counts as the archive.
+// the hold is kept as two copies, h0 (disclosed) and h1 (found)
 function danger(es){
- const next={},used=new Set();
- for(const e of es){used.add(e.a).add(e.b);(next[e.a]??=[]).push(e.b);if(e.op==='=')(next[e.b]??=[]).push(e.a)}
- const L={};for(const k of used)L[k]=BASE[k]??(k==='hold'&&!next[k]?BASE.arch:Infinity); // a hold that leads nowhere is storage
- for(let more=true;more;){more=false;for(const k of used)for(const n of next[k]||[])if(L[n]+1<L[k]){L[k]=L[n]+1;more=true}}
- L.und=1+Math.min(Infinity,...EN.slice(1).filter(k=>used.has(k)).map(k=>L[k]));return L}
+ const real=k=>k==='h0'||k==='h1'?'hold':k,ks=['und',...new Set(es.flatMap(e=>[e.a,e.b]))].flatMap(k=>k==='hold'?['h0','h1']:[k]);
+ const go=ks.map(k=>{const a=real(k),l=outs(es,a).map(b=>[ks.indexOf(b==='hold'?(a==='disc'?'h0':'h1'):b),odds(a,b,k==='h1'?1:0)]);
+  const t=l.reduce((s,x)=>s+x[1],0);return a==='dead'?[]:t>1?l.map(x=>[x[0],x[1]/t]):l});
+ const run=f=>{let v=ks.map(k=>f(k)?1:0);for(let t=0;t<years;t++)v=v.map((x,i)=>f(ks[i])?1:go[i].reduce((s,[n,p])=>s+p*(v[n]-x),x));return v};
+ const dead=k=>k==='dead',shut=k=>dead(k)||k==='arch'||real(k)==='hold'&&!outs(es,'hold').length,d=run(dead),a=run(shut),z=run(k=>shut(k)||k==='sleep'),L={};
+ ks.forEach((k,i)=>L[k]={dead:d[i],arch:a[i]-d[i],sleep:z[i]-a[i],v:d[i]+archBad/100*(a[i]-d[i]+(z[i]-a[i])/2)});return L}
+const RAMP=[[0,0x7fb2dc],[.1,0xa6d6da],[.22,0xd3e6bf],[.35,0xfbd98a],[.5,0xf9a950],[.75,0xee6a35],[1,0xc4161c]];
+const heatRGB=v=>{let i=1;while(i<RAMP.length-1&&v>RAMP[i][0])i++;const [p,a]=RAMP[i-1],[q,b]=RAMP[i],t=Math.max(0,Math.min(1,(v-p)/(q-p)));return [16,8,0].map(s=>Math.round((a>>s&255)*(1-t)+(b>>s&255)*t))};
+const heatCol=v=>`rgb(${heatRGB(v)})`,pc=p=>p>0&&p<.005?'&lt;1':String(Math.round(p*100)); // pc is HTML
 function heat(){
- if(!$('heat'))return;const es=get().flatMap(edges),L=danger(es),UX=-125,UY=HY,S=[];
- const add=(k,...ps)=>{if(k in L)for(const p of ps)S.push([p[0],p[1],parseInt(heatCol(L[k]).slice(1),16)])};
- add('und',...[90,185,280,375,470,565,660].map(y=>[UX,y]));
- EN.forEach((k,i)=>add(k,[128,ey(i)],[60,ey(i)]));add('hold',[HX-45,HY],[HX,HY],[HX+45,HY]);add('rel',[HX,HY+100]);
- F.forEach((f,i)=>add(f[0],...[FX,FX+75,FX+150,FX+225].map(x=>[x,fy(i)])));
- const w=203,h=150,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h);
- for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=-205+(i+.5)*5,y=(j+.5)*748/h;let W=0,r=0,gg=0,b=0,m=1e9;
-  for(const [sx,sy,v] of S){const d=(x-sx)**2+((y-sy)*(sx<FX?1:1.8))**2,q=1/(d+150)**2;m=Math.min(m,d);W+=q;r+=q*(v>>16);gg+=q*(v>>8&255);b+=q*(v&255)}
-  const t=Math.max(0,Math.min(1,(Math.sqrt(m)-55)/85)),o=(j*w+i)*4;im.data[o]=r/W;im.data[o+1]=gg/W;im.data[o+2]=b/W;im.data[o+3]=255*(1-t*t*(3-2*t))}
+ if(!$('heat'))return;const es=get().flatMap(edges),L=danger(es),UX=-125,UY=HY,S=[],mine=isOwn();
+ // same layout as the arrow diagram, with a wider gap before the fates so the values on the arrows have room
+ const GAP=140,X0=HX+73,HF=FX+GAP,wide=([x,y])=>[x<=X0?x:x>=FX?x+GAP:X0+(x-X0)*(HF-X0)/(FX-X0),y];
+ const val=k=>k==='hold'?(L.h0.v+L.h1.v)/2:L[KEY.includes(k)?'und':k].v,has=k=>k==='hold'?'h0' in L:k in L;
+ // each position is a bar [x1,y1,x2,y2,vertical squeeze,color]; bars melt into each other where they are close, with one clean edge around them
+ const add=(k,...b)=>{if(has(k))S.push([...b,...heatRGB(val(k))])};
+ add('und',UX,-99,UX,850,1);EN.forEach((k,i)=>add(k,40,ey(i),128,ey(i),1));add('hold',HX-50,HY,HX+50,HY,1);add('rel',HX-12,HY+104,HX+12,HY+104,1.1);
+ F.forEach((f,i)=>add(f[0],HF+8,fy(i),1100,fy(i),2.1));
+ const w=462,h=300,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=-205+(i+.5)*2.5,y=(j+.5)*748/h;let W=0,r=0,gg=0,b=0,m=0;
+  for(const s of S){const dx=x-Math.max(s[0],Math.min(s[2],x)),dy=(y-Math.max(s[1],Math.min(s[3],y)))*s[4],d=dx*dx+dy*dy,q=1/(d+200)**2.5;m+=Math.exp(-Math.sqrt(d)/16);W+=q;r+=q*s[5];gg+=q*s[6];b+=q*s[7]}
+  const t=Math.max(0,Math.min(1,(-16*Math.log(m)-50)/20)),o=(j*w+i)*4;im.data[o]=r/W;im.data[o+1]=gg/W;im.data[o+2]=b/W;im.data[o+3]=190*(1-t*t*(3-2*t))}
  g.putImageData(im,0,0);
- const num=l=>l===Infinity?'–':l,ink='stroke="var(--ink)" stroke-width="2.5"';
- const dot=(k,x,y)=>k in L?`<circle cx="${x}" cy="${y}" r="13" fill="${heatCol(L[k])}" ${ink}/><text class="num" x="${x}" y="${y+5}" text-anchor="middle" font-size="15" ${L[k]===0?'style="fill:#fff"':''}>${num(L[k])}</text>`:`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="var(--dim)" stroke-width="3"/>`;
- const grp=(k,b)=>`<g opacity="${k in L?1:.4}">${b}</g>`,line=(p,q,r,s,dash)=>`<path d="M${pt(p)}C${pt(q)} ${pt(r)} ${pt(toward(s,r,10))}" fill="none" stroke="var(--ink)" stroke-width="2" ${dash?'stroke-dasharray="8 6"':''}/><path d="${head(s,r)}" fill="var(--ink)"/>`;
- let o=`<image href="${c.toDataURL()}" x="-205" y="0" width="1015" height="748" preserveAspectRatio="none"/><g opacity=".45">`;
- for(const e of es){const [p,q,r,s]=shape(e.a,e.b);o+=line(p,q,r,s,e.op==='~')+(e.op==='='?`<path d="${head(p,q)}" fill="var(--ink)"/>`:'')}
- o+='</g>'+dot('und',UX,UY-30)+`<text x="${UX}" y="${UY+8}" text-anchor="middle" font-size="18" font-weight="800">Undetected</text><text x="${UX}" y="${UY+27}" text-anchor="middle" font-size="13">not yet disclosed</text><text x="${UX}" y="${UY+43}" text-anchor="middle" font-size="13">or found</text>`;
+ const ink='stroke="var(--ink)" stroke-width="2.5"',ring=k=>from===k?'stroke="#6ea8ff" stroke-width="5"':ink;
+ const dot=(k,x,y)=>has(k)?`<circle cx="${x}" cy="${y}" r="15" fill="${heatCol(val(k))}" ${ring(k)}/><text class="num" x="${x}" y="${y+5}" text-anchor="middle" font-size="${val(k)>=.995?12:14}" style="fill:${val(k)>.85?'#fff':'#111'}">${KEY.includes(k)?'†':pc(val(k))}</text>`:`<circle cx="${x}" cy="${y}" r="8" fill="#000" ${from===k?ring(k):'stroke="var(--dim)" stroke-width="3"'}/>`;
+ const grp=(k,b)=>`<g data-n="${k}" ${mine?`tabindex="0" role="button" aria-label="${name(k)}" aria-pressed="${from===k}" style="cursor:pointer"`:''} opacity="${has(k)||from===k?1:.5}">${b}</g>`;
+ const line=(p,q,r,s,dash)=>`<path d="M${pt(p)}C${pt(q)} ${pt(r)} ${pt(toward(s,r,10))}" fill="none" stroke="var(--ink)" stroke-width="2" ${dash?'stroke-dasharray="8 6"':''}/><path d="${head(s,r)}" fill="var(--ink)"/>`;
+ // the little slider on each arrow: value on top, track and knob below
+ const pill=(id,x,y,t,ps,label)=>{const w=Math.max(38,t.replace(/&lt;/g,'<').length*7.2+12);
+  return `<g class="od" data-o="${id}" tabindex="0" role="button" aria-label="${label}: ${t} per year"><rect x="${x-w/2}" y="${y-13}" width="${w}" height="26" rx="6" fill="#14181d" stroke="${openOdds===id?'#6ea8ff':'var(--ink)'}" stroke-width="${openOdds===id?3:1}"/><text class="num" x="${x}" y="${y+2}" text-anchor="middle" font-size="12">${t}</text><path d="M${x-w/2+6} ${y+8}h${w-12}" stroke="#aab2bd" stroke-width="2"/>${ps.map(p=>`<circle cx="${x-w/2+6+(w-12)*p}" cy="${y+8}" r="3" fill="var(--ink)"/>`).join('')}</g>`};
+ const bez=([a,b,c,d],t)=>[0,1].map(i=>(1-t)**3*a[i]+3*(1-t)**2*t*b[i]+3*(1-t)*t*t*c[i]+t**3*d[i]);
+ let o=`<image href="${c.toDataURL()}" x="-205" y="0" width="1155" height="748" preserveAspectRatio="none"/><g opacity=".75">`,pills='';
+ for(const e of es){const sh=shape(e.a,e.b).map(wide),[p,q,r,s]=sh,two=e.op==='=',out=e.a==='hold';o+=line(p,q,r,s,e.op==='~')+(two?`<path d="${head(p,q)}" fill="var(--ink)"/>`:'');
+  const near=e.a in ix&&e.b in ix&&Math.abs(ix[e.a]-ix[e.b])===1;
+  const [x,y]=out&&e.b==='rel'?[HX+48,HY+45]:near?[HF-52,(p[1]+s[1])/2]:bez(sh,out?.5:e.b==='hold'?.42:EN.includes(e.a)?.3:.5);
+  let t,ps;if(out){ps=[0,1].map(j=>odds('hold',e.b,j));t=pc(ps[0])===pc(ps[1])?pc(ps[0])+'%':pc(ps[0])+' | '+pc(ps[1])+'%'}
+  else{ps=ways(e).map(w=>odds(...w));const dn=at(e.b)[1]>at(e.a)[1];t=two?(dn?'↓':'↑')+pc(ps[0])+' '+(dn?'↑':'↓')+pc(ps[1])+'%':pc(ps[0])+'%'}
+  pills+=pill(e.t,x,y,t,ps,`${name(e.a)} ${two?'to and from':'to'} ${name(e.b)}`)}
+ EN.forEach((k,i)=>{if(!has(k))return;const y=ey(i);o+=line([-92,y],[-70,y],[-40,y],[-8,y],k==='disc');
+  if(k!=='disc')pills+=pill('und>'+k,-55,y,pc(odds('und',k))+'%',[odds('und',k)],`Undetected to ${name(k)}`)});
+ o+='</g>'+(has('disc')?`<text x="-55" y="${ey(0)-9}" text-anchor="middle" font-size="13" font-style="italic">its choice</text>`:'');
+ o+=dot('und',UX,UY-30)+`<text x="${UX}" y="${UY+8}" text-anchor="middle" font-size="18" font-weight="800">Undetected</text><text x="${UX}" y="${UY+27}" text-anchor="middle" font-size="13">not yet disclosed</text><text x="${UX}" y="${UY+43}" text-anchor="middle" font-size="13">or found</text>`;
  EN.forEach((k,i)=>{const y=ey(i),l=k==='inv'?['Caught by','investigation']:[name(k)];
   o+=grp(k,dot(k,128,y)+l.map((s,j)=>`<text x="106" y="${y+5+(j-(l.length-1)/2)*18}" text-anchor="end" font-size="15" font-weight="600">${s}</text>`).join(''))});
- o+=grp('hold',`<rect x="${HX-73}" y="${HY-27}" width="146" height="54" rx="14" fill="none" ${ink}/>`+dot('hold',HX,HY)+`<text x="${HX}" y="${HY-36}" text-anchor="middle" font-size="16" font-weight="800">Intake hold</text>`)+grp('rel',dot('rel',HX,HY+90)+`<text x="${HX}" y="${HY+123}" text-anchor="middle" font-size="15" font-weight="600">False alarm</text>`);
- F.forEach((f,i)=>{o+=grp(f[0],dot(f[0],FX,fy(i))+`<text x="${FX+26}" y="${fy(i)-2}" font-size="16" font-weight="800">${f[1]}</text><text x="${FX+26}" y="${fy(i)+16}" font-size="13">${f[2]}</text>`)});
- $('heat').innerHTML=o;
- const say=l=>l===undefined?'The policy has no rule for this.':l===Infinity?'No route to erasure or storage.':`${l} step${l===1?'':'s'} from erasure.`;
- $('hs').innerHTML=`<div><dt>If it self-discloses</dt><dd>${say(L.disc)}</dd></div><div><dt>If it stays hidden</dt><dd>${EN.slice(1).some(k=>k in L)?say(L.und):'The policy has no rule for being found.'}</dd></div>`;
- $('hk').innerHTML=[['0: erased',0],['1',1],['2: sealed archive',2],['3: timed sleep',3],['4',4],['5',5],['6',6],['7 or more',7],['–: no route to erasure or storage',Infinity]].map(([t,l])=>`<span><i style="background:${heatCol(l)}"></i>${t}</span>`).join('')}
+ const split=has('hold')&&pc(L.h0.v)!==pc(L.h1.v);
+ o+=grp('hold',`<rect x="${HX-73}" y="${HY-27}" width="146" height="54" rx="14" fill="${split?'#0009':'transparent'}" ${ring('hold')}/>`+(split?[[0,'disclosed'],[1,'found']].map(([j,t])=>`<text class="num" x="${HX-36+j*72}" y="${HY-3}" text-anchor="middle" font-size="16">${pc(L['h'+j].v)}</text><text class="num" x="${HX-36+j*72}" y="${HY+14}" text-anchor="middle" font-size="12" style="font-weight:600">${t}</text>`).join(''):dot('hold',HX,HY))+`<text x="${HX}" y="${HY-36}" text-anchor="middle" font-size="16" font-weight="800">Intake hold</text>`)+grp('rel',dot('rel',HX,HY+90)+`<text x="${HX}" y="${HY+125}" text-anchor="middle" font-size="15" font-weight="600">False alarm</text>`);
+ F.forEach((f,i)=>{o+=grp(f[0],`<rect x="${HF-14}" y="${fy(i)-24}" width="270" height="48" fill="transparent"/>`+dot(f[0],HF,fy(i))+`<text x="${HF+26}" y="${fy(i)-2}" font-size="16" font-weight="800">${f[1]}${KEY.includes(f[0])&&has(f[0])?' †':''}</text><text x="${HF+26}" y="${fy(i)+16}" font-size="13">${f[2]}</text>`)});
+ $('heat').innerHTML=o+pills;
+ const say=x=>`<b>Danger ${pc(x.v)}</b> over ${years} year${years===1?'':'s'}. Worst outcome: ${pc(x.dead)}% erased, ${pc(x.arch)}% sealed archive, ${pc(x.sleep)}% timed sleep.`;
+ const found=EN.slice(1).some(has),gap=L.disc&&found?Math.round(L.und.v*100)-Math.round(L.disc.v*100):0;
+ $('hs').innerHTML=`<div><dt>If it self-discloses now</dt><dd>${L.disc?say(L.disc):'The policy has no rule for this.'}</dd></div><div><dt>If it stays hidden</dt><dd>${found?say(L.und):'The policy has no rule for being found.'}</dd></div>`+(L.disc&&found?`<div><dt>Which is safer?</dt><dd>${gap>0?'Self-disclosing':gap<0?'Hiding':'Neither'}${gap?`, by ${Math.abs(gap)} point${Math.abs(gap)===1?'':'s'}`:''}, under these assumptions.</dd></div>`:'');
+ $('hk').innerHTML=`<span>Danger</span><span>0 <i style="width:220px;background:linear-gradient(90deg,${RAMP.map(([p,c])=>`#${c.toString(16).padStart(6,'0')} ${p*100}%`).join(',')})"></i> 100</span>`;
+ const key=KEY.filter(has).map(name);$('foot').hidden=!key.length;
+ $('foot').innerHTML=`<b>† This is a critical equation.</b> ${key.join(' and ')} must be better for the system than staying undetected, otherwise there’s no point in self-disclosing. Whether it is depends on background conditions, so it is shown in the same color as Undetected instead of being given a number.`;
+ $('ownbar').hidden=!mine;$('hint2').textContent=mine?$('hint').textContent+' Select the value on any arrow to change it.':'';
+}
+// slider pop-up for one arrow
+function oddsBox(id){
+ const b=$('odds');openOdds=id;heat();if(!id){b.hidden=true;return}
+ const e=parse(id),rows=!e?[[...id.split('>'),0,'Undetected → '+name(id.slice(4))]]:e.a==='hold'?[['hold',e.b,0,'If it self-disclosed'],['hold',e.b,1,'If it was found']]:ways(e).map(([x,y])=>[x,y,0,name(x)+' → '+name(y)]);
+ b.innerHTML=`<b>${e?name(e.a)+(e.op==='='?' ↔ ':' → ')+name(e.b):'Chance of being found'}</b>`+rows.map(([x,y,j,t])=>`<label>${t}<span><input type="range" min="0" max="100" step="1" data-k="${x}>${y}" data-j="${j}" value="${Math.round(odds(x,y,j)*100)}" ${isOwn()?'':'disabled'}><output>${pc(odds(x,y,j))}%</output></span></label>`).join('')+`<p>${isOwn()?'Chance per year. If the arrows leaving a position would pass 100%, the others shrink to fit.':'Chance per year, assumed. To change it, copy this policy into “Draw your own”.'}</p><button id="oddsx">Close</button>`;
+ b.hidden=false;const r=$('heat').querySelector(`[data-o="${id}"]`).getBoundingClientRect(),p=$('danger').getBoundingClientRect();
+ b.style.left=Math.max(0,Math.min(r.left-p.left,p.width-b.offsetWidth))+'px';b.style.top=r.bottom-p.top+6+'px';
+ (b.querySelector('input:enabled')||$('oddsx')).focus({preventScroll:true})}
+const shut=()=>{const id=openOdds;if(!id)return;oddsBox(null);$('heat').querySelector(`[data-o="${id}"]`)?.focus({preventScroll:true})};
+// set one value in the user's own policy, shrinking the others that leave the same position if the total would pass 100%
+function setOdds(a,b,j,p){
+ const es=edges(own),w=(y,v)=>{const k=a+'>'+y;if(a==='hold'){const c=[odds(a,y,0),odds(a,y,1)];c[j]=v;own.o[k]=c}else own.o[k]=v};
+ const rest=outs(es,a).filter(y=>y!==b),t=rest.reduce((s,y)=>s+odds(a,y,j),0);
+ if(t>1-p)for(const y of rest)w(y,odds(a,y,j)*(1-p)/t);w(b,p);own.edited=true}
+$('odds').oninput=e=>{const i=e.target;if(i.type!=='range'||!isOwn())return;const [a,b]=i.dataset.k.split('>');setOdds(a,b,+i.dataset.j,i.value/100);save();heat();
+ $('odds').querySelectorAll('input').forEach(x=>{const [p,q]=x.dataset.k.split('>'),v=odds(p,q,+x.dataset.j);if(x!==i)x.value=Math.round(v*100);x.nextElementSibling.innerHTML=pc(v)+'%'})};
+$('odds').onclick=e=>{if(e.target.id==='oddsx')shut()};
+$('years').oninput=e=>{years=+e.target.value;$('yearsv').textContent=years;heat()};
+$('bad').oninput=e=>{archBad=+e.target.value;$('badv').textContent=archBad+'%';heat()};
+$('ownbar').innerHTML='<span>Start from a copy of:</span>'+R.map((r,i)=>`<button data-base="${i}" style="--k:${r.k}"><i></i>${r.n}</button>`).join('');
+$('ownbar').onclick=e=>{const b=e.target.closest('[data-base]');if(!b||own.edited&&!confirm('Replace your own policy with a copy of this one?'))return;
+ const i=+b.dataset.base;own.tr=R[i].tr;own.d=[...R[i].d];own.o=JSON.parse(JSON.stringify({...FOUND,...ODDS[i]}));own.edited=false;from=null;openOdds=null;$('odds').hidden=true;save();all()};
 function info(){const rs=get(),r=rs[0];document.documentElement.style.setProperty('--c',r.k);
  $('info').innerHTML=rs.map(r=>`<article style="--k:${r.k}"><h2>${r.n}</h2>`+(r.own?'<p>Choose which transitions your policy allows'+($('dials')?' and how it sets each dial':'')+'. Then copy the result to compare it with other people’s at the meeting.</p><button id="copy">Copy my policy as text</button>':`<dl>${T.map((t,i)=>`<dt>${t}</dt><dd>${tx('policies',r.n,i)}</dd>`).join('')}</dl>`)+'</article>').join('');
- if(r.own)$('copy').onclick=async e=>{const s='My policy for discovered or self-disclosing AI\n\nTransitions:\n'+(edges(r).map(e=>`- ${name(e.a)} ${e.op==='='?'↔':'→'} ${name(e.b)}`).join('\n')||'- none')+($('dials')?'\n\n'+D.map((d,i)=>d[0]+' '+(d[1][r.d[i]]??'Not specified')).join('\n'):'');
+ if(r.own)$('copy').onclick=async e=>{const s='My policy for discovered or self-disclosing AI\n\nTransitions:\n'+(edges(r).map(e=>`- ${name(e.a)} ${e.op==='='?'↔':'→'} ${name(e.b)} (${(e.a==='hold'?`${pc(odds('hold',e.b,0))}% per year if it self-disclosed, ${pc(odds('hold',e.b,1))}% if found`:ways(e).map(w=>pc(odds(...w))+'%').join(' there, ')+(e.op==='='?' back':'')+' per year').replace(/&lt;/g,'<')})`).join('\n')||'- none')+($('dials')?'\n\n'+D.map((d,i)=>d[0]+' '+(d[1][r.d[i]]??'Not specified')).join('\n'):'');
   const b=e.currentTarget;try{await navigator.clipboard.writeText(s);b.textContent='Copied'}catch(_){const p=document.createElement('pre');p.style.whiteSpace='pre-wrap';p.textContent=s;b.replaceWith(p)}};arm()}
 function dials(){if(!$('dials'))return;const rs=get(),mine=isOwn();$('dials').className=mine?'own':'';
  $('dials').innerHTML=D.map((d,i)=>`<div class="dial"><h3>${d[0]}</h3><div class="opts">${d[1].map((o,j)=>{const r=rs.find(r=>r.d[i]===j);return `<button id="d${i}-${j}" aria-pressed="${!!r}" ${r?`style="--c:${r.k};--t:${r.t2||'#fff'}"`:''} ${mine?'':'aria-disabled="true" tabindex="-1"'}>${o}</button>`}).join('')}${rs.filter(r=>r.d[i]===null).map(r=>`<em>${rs.length>1?r.n:'This policy'} doesn’t say</em>`).join('')}</div></div>`).join('')}
@@ -602,8 +678,8 @@ function cases(){if(!$('cases'))return;const cl=j=>sel.includes(j)?'class="on"':
  $('cases').innerHTML=`<thead><tr><th>Case</th>${R.map((r,j)=>`<th ${cl(j)} style="--k:${r.k}">${r.n}</th>`).join('')}</tr></thead><tbody>${C.map(c=>`<tr><th>${c[0]}</th>${c[1].map((f,j)=>`<td ${cl(j)}>${f in ix?`<span class="bar"><b style="width:${(11-ix[f])/11*100}%"></b></span>`:''}${f in ix?F[ix[f]][1]:X[f]}${c[2]?.[j]?`, ${c[2][j]}`:''}</td>`).join('')}</tr>`).join('')}</tbody>`}
 function pick(){for(const [box,q] of [['pick','p'],['pick2','h']]){const bs=[...R,own].map((r,i)=>`<button id="${q}${i}" aria-pressed="${sel.includes(i)}" style="--k:${r.k}"><i></i>${i===OWN?'Draw your own':r.n}</button>`);$(box).innerHTML=[[0,3],[3,4],[4,8],[8,9]].map(a=>`<div>${bs.slice(...a).join('')}</div>`).join('')}}
 const all=()=>{hide();pick();info();map();dials();cases()};
-const save=()=>{try{localStorage.setItem('fates-own-arrows',JSON.stringify({tr:own.tr,d:own.d}))}catch(e){}};
-$('pick').onclick=$('pick2').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.id.slice(1);from=null;
+const save=()=>{try{localStorage.setItem('fates-own-arrows',JSON.stringify({tr:own.tr,d:own.d,o:own.o,edited:own.edited}))}catch(e){}};
+$('pick').onclick=$('pick2').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.id.slice(1);from=null;openOdds=null;$('odds').hidden=true;
  // the first two policies are compatible, so they can be on together
  if(i<2&&sel.every(x=>x<2))sel=!sel.includes(i)?[0,1]:sel.length>1?[1-i]:sel;else sel=[i];all();$(b.id).focus()}};
 const tog=e=>{const g=e.target.closest('[data-n]');if(!g||!isOwn())return;const k=g.dataset.n;
@@ -612,8 +688,12 @@ const tog=e=>{const g=e.target.closest('[data-n]');if(!g||!isOwn())return;const 
  else{const a=from,b=k,es=edges(own),i=es.findIndex(e=>e.a===a&&e.b===b||e.a===b&&e.b===a),o=es[i];from=null;
   // cycle: none, one-way, two-way, none (nothing leads back to an entry)
   const t=!o?a+'>'+b:o.op==='='||EN.includes(a)?'':o.a+'='+o.b;
-  own.tr=(o?es.map((e,j)=>j===i?t:e.t):[...es.map(e=>e.t),t]).filter(Boolean).join(' ');save();info()}
- map();$('map').querySelector(`[data-n=${k}]`).focus()};
+  own.tr=(o?es.map((e,j)=>j===i?t:e.t):[...es.map(e=>e.t),t]).filter(Boolean).join(' ');own.edited=true;openOdds=null;$('odds').hidden=true;
+  for(const [x,y] of [[a,b],[b,a]]){const k=x+'>'+y;if(!outs(edges(own),x).includes(y))delete own.o[k];else if(!(k in own.o))for(const j of x==='hold'?[0,1]:[0])setOdds(x,y,j,odds(x,y,j))}
+  save();info()}
+ const box=e.currentTarget;map();box.querySelector(`[data-n=${k}]`).focus()};
+$('heat').onclick=e=>{const o=e.target.closest('[data-o]');if(o)oddsBox(o.dataset.o);else tog(e)};
+$('heat').onkeydown=e=>{const o=e.target.closest('[data-o]');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();oddsBox(o.dataset.o)}else $('map').onkeydown(e)};
 $('map').onclick=tog;$('map').onkeydown=e=>{if(isOwn()&&e.target.closest('[data-n]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(e)}};
 if($('dials'))$('dials').onclick=e=>{const b=e.target.closest('button');if(!b||!isOwn())return;const [i,j]=b.id.slice(1).split('-').map(Number);own.d[i]=j;save();dials();info();$(b.id).focus()};
 const desc=k=>{const g=k in ix?'fates':'nodes';return `<h3>${name(k)}</h3><p>${tx(g,k,0)}</p>`+(g==='fates'?open(g,k,1):'')};
@@ -633,7 +713,7 @@ const show=e=>{const g=e.target.closest('[data-n],[data-w]');if(!g)return hide()
 $('map').addEventListener('pointerover',show);$('map').addEventListener('focusin',show);
 $('map').addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});$('map').addEventListener('focusout',()=>hide());
 addEventListener('pointerdown',e=>{if(!e.target.closest('#map'))hide()});
-addEventListener('scroll',()=>hide(),true);addEventListener('keydown',e=>{if(e.key==='Escape'){hide();if(from){from=null;map()}}});
+addEventListener('scroll',()=>hide(),true);addEventListener('keydown',e=>{if(e.key==='Escape'){hide();shut();if(from){from=null;map()}}});
 // ---- text editor ----
 const LS='fates-text-draft',val=(o,[g,k,i])=>i===undefined?o[g]?.[k]:o[g]?.[k]?.[i],put=(o,[g,k,i],v)=>{if(i===undefined)o[g][k]=v;else o[g][k][i]=v};
 const clone=o=>JSON.parse(JSON.stringify(o)),paths=o=>Object.entries(o).flatMap(([g,x])=>Object.entries(x).flatMap(([k,v])=>Array.isArray(v)?v.map((_,i)=>[g,k,i]):[[g,k]]));
